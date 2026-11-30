@@ -1,6 +1,6 @@
 # Character Sprite Production Standard
 
-Version: 1.1  
+Version: 1.2  
 Applies to: new playable and CPU fighters, sprite revisions, and handoffs  
 Current implementation reference: game Ver.0.0.101
 
@@ -56,16 +56,15 @@ Standing reference poses for the same fighter must render at the same 336 px log
 - Include a manifest with explicit action names, atlas coordinates, alpha bounds, anchors, and runtime filename. Retire a frame from runtime only after its code references are removed; keep approved sources in Drive's source area.
 - A left-facing fighter may use a horizontal flip only when the pose, weapon, and costume details remain valid when mirrored.
 
-## 6. Image-generation and atlas workflow
+## 6. Professional source-to-runtime pipeline
 
-- Do not generate the complete fighter/action set as one tightly packed final sprite sheet. Layout-sensitive placement and recurring-character consistency can drift during image generation, making cells, scale, and pose boundaries unreliable.
-- Generate **one pose per source image** whenever precise frame size, alpha bounds, and foot/root placement matter. For a small, visually consistent set, a few poses may be generated together as a draft, but split and inspect each pose before approval. Do not treat a generated grid as the runtime atlas.
-- Use the same approved character reference and a fixed prompt/style specification across poses. Generate action groups separately (for example: idle/walk, guards, attacks, damage/get-up, clash). This makes corrections local and helps keep each frame large enough.
+- Treat source artwork and runtime packaging as two separate deliverables. Preserve the approved, lossless per-pose PNGs (and editable layered working file when available) as the source of truth. Do not make an AI-generated, tightly packed grid the only master; exact cell boundaries, pose consistency, and anchors are not dependable enough to trust without verification.
+- Generate or draw poses against the same approved character reference and locked style/camera specification. Generate difficult poses individually so each can be corrected without regenerating unrelated frames. This is a quality-control choice, not a rule that the shipped game must load one file per pose.
 - The ChatGPT Images help page documents aspect-ratio selection but does not publish a fixed pixel-dimension maximum for the ChatGPT app. Do not assume an API limit is the ChatGPT app limit; record the actual pixel dimensions of every downloaded result. The OpenAI Image API currently documents recommended sizes of 1024 × 1024, 1536 × 1024, and 1024 × 1536. For the API's Sunburst/Flare models, custom dimensions can reach 3840 px on an edge and 8,294,400 total pixels, subject to its ratio and multiple-of-16 constraints. These API figures are model/API-specific and may change.
-- For this game, retain the source target in Section 2: at least 512 px of visible standing-body height, preferably 1024 px. If the generation path cannot produce that many useful body pixels in one frame, generate the pose separately at the largest available portrait or landscape ratio, then use a dedicated high-resolution drawing/upscaling workflow only if close inspection confirms the detail is real and clean. Enlarging a small image does not restore lost detail.
-- Keep each accepted frame as a transparent, lossless PNG. Crop the transparent bounds for measurement, but preserve a padded source copy and record the original dimensions. Normalize using the measured body silhouette and root/sole anchor, not the generated canvas size.
-- After frame approval, compose **several small, action-based atlases** from the normalized PNGs. Use consistent cell dimensions within each atlas, explicit gutters, transparent padding, and a manifest with action names, row/column, alpha bounds, and anchors. Split further when cell dimensions would force any frame below the approved source resolution or make weapon tips touch cell edges. A single atlas is acceptable only when all those checks pass; the sheet itself is an export, never the master source.
-- Keep a labeled contact sheet for human review separate from the runtime atlases. Before packing, compare every frame at gameplay size and at 1920 × 1080 output, then check the final atlas for clipping, accidental cell bleed, transparent halos, and incorrect slice coordinates.
+- For this game, retain the source target in Section 2: at least 512 px of visible standing-body height, preferably 1024 px. If the generation path cannot produce that many useful body pixels in one frame, use the largest available aspect ratio that suits the pose; do not enlarge a small image and treat the interpolation as recovered detail.
+- Clean and approve each source frame before packing. Measure alpha bounds, body-only height, weapon bounds, and foot/root anchor; normalize frames to the shared character scale. Preserve transparent safety padding and keep a manifest with named actions, source dimensions, bounds, anchors, and facing.
+- Build the runtime sprite atlas from those approved frames with a deterministic packing/export step. Group frames by character and by assets that are commonly needed together in gameplay. For this game's small fighter roster, prefer one combat atlas per character if it fits the target texture and memory budget at source quality; create additional atlas pages only when a real texture-size, memory, loading, or update-frequency constraint warrants them. Do not split atlases into arbitrary tiny action sheets or force all poses into one oversized image.
+- Keep a labeled contact sheet for review, separate from the editable source and runtime atlas. Validate atlas cell metadata and gutters, then inspect for clipping, cell bleed, transparent halos, wrong pivots, and inconsistent scale at gameplay size and 1920 × 1080 output. Repack from the approved sources whenever a frame changes.
 
 ## 7. Review and handoff checklist
 

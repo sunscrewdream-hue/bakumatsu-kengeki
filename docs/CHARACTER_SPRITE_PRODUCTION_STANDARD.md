@@ -1,6 +1,6 @@
 # Character Sprite Production Standard
 
-Version: 1.0  
+Version: 1.1  
 Applies to: new playable and CPU fighters, sprite revisions, and handoffs  
 Current implementation reference: game Ver.0.0.101
 
@@ -56,7 +56,18 @@ Standing reference poses for the same fighter must render at the same 336 px log
 - Include a manifest with explicit action names, atlas coordinates, alpha bounds, anchors, and runtime filename. Retire a frame from runtime only after its code references are removed; keep approved sources in Drive's source area.
 - A left-facing fighter may use a horizontal flip only when the pose, weapon, and costume details remain valid when mirrored.
 
-## 6. Review and handoff checklist
+## 6. Image-generation and atlas workflow
+
+- Do not generate the complete fighter/action set as one tightly packed final sprite sheet. Layout-sensitive placement and recurring-character consistency can drift during image generation, making cells, scale, and pose boundaries unreliable.
+- Generate **one pose per source image** whenever precise frame size, alpha bounds, and foot/root placement matter. For a small, visually consistent set, a few poses may be generated together as a draft, but split and inspect each pose before approval. Do not treat a generated grid as the runtime atlas.
+- Use the same approved character reference and a fixed prompt/style specification across poses. Generate action groups separately (for example: idle/walk, guards, attacks, damage/get-up, clash). This makes corrections local and helps keep each frame large enough.
+- The ChatGPT Images help page documents aspect-ratio selection but does not publish a fixed pixel-dimension maximum for the ChatGPT app. Do not assume an API limit is the ChatGPT app limit; record the actual pixel dimensions of every downloaded result. The OpenAI Image API currently documents recommended sizes of 1024 × 1024, 1536 × 1024, and 1024 × 1536. For the API's Sunburst/Flare models, custom dimensions can reach 3840 px on an edge and 8,294,400 total pixels, subject to its ratio and multiple-of-16 constraints. These API figures are model/API-specific and may change.
+- For this game, retain the source target in Section 2: at least 512 px of visible standing-body height, preferably 1024 px. If the generation path cannot produce that many useful body pixels in one frame, generate the pose separately at the largest available portrait or landscape ratio, then use a dedicated high-resolution drawing/upscaling workflow only if close inspection confirms the detail is real and clean. Enlarging a small image does not restore lost detail.
+- Keep each accepted frame as a transparent, lossless PNG. Crop the transparent bounds for measurement, but preserve a padded source copy and record the original dimensions. Normalize using the measured body silhouette and root/sole anchor, not the generated canvas size.
+- After frame approval, compose **several small, action-based atlases** from the normalized PNGs. Use consistent cell dimensions within each atlas, explicit gutters, transparent padding, and a manifest with action names, row/column, alpha bounds, and anchors. Split further when cell dimensions would force any frame below the approved source resolution or make weapon tips touch cell edges. A single atlas is acceptable only when all those checks pass; the sheet itself is an export, never the master source.
+- Keep a labeled contact sheet for human review separate from the runtime atlases. Before packing, compare every frame at gameplay size and at 1920 × 1080 output, then check the final atlas for clipping, accidental cell bleed, transparent halos, and incorrect slice coordinates.
+
+## 7. Review and handoff checklist
 
 Before approving a character:
 
@@ -68,7 +79,7 @@ Before approving a character:
 6. Confirm the game's action map references only approved files and frames; remove unused runtime files and stale code references.
 7. Save approved sources and runtime exports to Google Drive first, update LOG, then sync only the completed runtime set and required manifest/docs to GitHub. Verify the published version and record what was visually checked.
 
-## 7. Current Ryoma audit notes (Ver.0.0.101)
+## 8. Current Ryoma audit notes (Ver.0.0.101)
 
 - Main sheet: 20 cells, 19 used; cell **2-2** is unused. The used upright idle and walk frames are close in visible height, but source resolution is below the new 512 px minimum.
 - Guard-walk atlas blends two complete poses at 50% opacity for intermediate phases. Replace this with a real intermediate pose or discrete frame timing before using it as a standard for other fighters.
@@ -78,3 +89,4 @@ Before approving a character:
 - The get-up and clash frames use explicit bounds to reach approximately 210 px visible height; retain this measured-bounds method when rebuilding them at the new source resolution.
 
 These audit notes identify current exceptions; they are not approved sizing templates for future fighters.
+

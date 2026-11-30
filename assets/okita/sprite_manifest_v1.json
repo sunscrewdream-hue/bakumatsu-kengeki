@@ -1,0 +1,402 @@
+{
+  "character": "沖田総司",
+  "visible_height_reference": 504,
+  "anchor": "alpha-trimmed frame: x center, bottom y",
+  "sprite_count": 26,
+  "sprites": [
+    {
+      "key": "clash_push",
+      "file": "clash_push.webp",
+      "origin": [
+        277.5,
+        504
+      ],
+      "visible_px": [
+        555,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 63784
+    },
+    {
+      "key": "clash_vertical",
+      "file": "clash_vertical.webp",
+      "origin": [
+        255.5,
+        504
+      ],
+      "visible_px": [
+        511,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 58326
+    },
+    {
+      "key": "down",
+      "file": "down.webp",
+      "origin": [
+        203.5,
+        274
+      ],
+      "visible_px": [
+        407,
+        274
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 49960
+    },
+    {
+      "key": "getup",
+      "file": "getup.webp",
+      "origin": [
+        167.5,
+        346
+      ],
+      "visible_px": [
+        335,
+        346
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 36540
+    },
+    {
+      "key": "guard_high",
+      "file": "guard_high.webp",
+      "origin": [
+        141.5,
+        504
+      ],
+      "visible_px": [
+        283,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 55630
+    },
+    {
+      "key": "guard_high_walk1",
+      "file": "guard_high_walk1.webp",
+      "origin": [
+        141.5,
+        504
+      ],
+      "visible_px": [
+        283,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 55630
+    },
+    {
+      "key": "guard_high_walk2",
+      "file": "guard_high_walk2.webp",
+      "origin": [
+        131.5,
+        504
+      ],
+      "visible_px": [
+        263,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 50146
+    },
+    {
+      "key": "guard_low",
+      "file": "guard_low.webp",
+      "origin": [
+        231.5,
+        439
+      ],
+      "visible_px": [
+        463,
+        439
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 59154
+    },
+    {
+      "key": "guard_low_walk1",
+      "file": "guard_low_walk1.webp",
+      "origin": [
+        156.5,
+        474
+      ],
+      "visible_px": [
+        313,
+        474
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 42722
+    },
+    {
+      "key": "guard_low_walk2",
+      "file": "guard_low_walk2.webp",
+      "origin": [
+        147.0,
+        475
+      ],
+      "visible_px": [
+        294,
+        475
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 39898
+    },
+    {
+      "key": "guard_mid_walk1",
+      "file": "guard_mid_walk1.webp",
+      "origin": [
+        163.5,
+        446
+      ],
+      "visible_px": [
+        327,
+        446
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 42058
+    },
+    {
+      "key": "guard_mid_walk2",
+      "file": "guard_mid_walk2.webp",
+      "origin": [
+        157.5,
+        471
+      ],
+      "visible_px": [
+        315,
+        471
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 44044
+    },
+    {
+      "key": "high_attack",
+      "file": "high_attack.webp",
+      "origin": [
+        197.0,
+        386
+      ],
+      "visible_px": [
+        394,
+        386
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 47614
+    },
+    {
+      "key": "high_windup",
+      "file": "high_windup.webp",
+      "origin": [
+        146.5,
+        410
+      ],
+      "visible_px": [
+        293,
+        410
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 43526
+    },
+    {
+      "key": "hit",
+      "file": "hit.webp",
+      "origin": [
+        163.5,
+        357
+      ],
+      "visible_px": [
+        327,
+        357
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 38590
+    },
+    {
+      "key": "jumpcut",
+      "file": "jumpcut.webp",
+      "origin": [
+        164.0,
+        357
+      ],
+      "visible_px": [
+        328,
+        357
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 39286
+    },
+    {
+      "key": "launch",
+      "file": "launch.webp",
+      "origin": [
+        207.5,
+        346
+      ],
+      "visible_px": [
+        415,
+        346
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 48502
+    },
+    {
+      "key": "low_slash",
+      "file": "low_slash.webp",
+      "origin": [
+        199.0,
+        311
+      ],
+      "visible_px": [
+        398,
+        311
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 41256
+    },
+    {
+      "key": "mid_guard",
+      "file": "mid_guard.webp",
+      "origin": [
+        176.0,
+        504
+      ],
+      "visible_px": [
+        352,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 70330
+    },
+    {
+      "key": "mid_thrust",
+      "file": "mid_thrust.webp",
+      "origin": [
+        207.0,
+        372
+      ],
+      "visible_px": [
+        414,
+        372
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 43584
+    },
+    {
+      "key": "pistol",
+      "file": "pistol.webp",
+      "origin": [
+        165.5,
+        402
+      ],
+      "visible_px": [
+        331,
+        402
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 43758
+    },
+    {
+      "key": "run1",
+      "file": "run1.webp",
+      "origin": [
+        219.5,
+        477
+      ],
+      "visible_px": [
+        439,
+        477
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 58882
+    },
+    {
+      "key": "run2",
+      "file": "run2.webp",
+      "origin": [
+        212.5,
+        483
+      ],
+      "visible_px": [
+        425,
+        483
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 61750
+    },
+    {
+      "key": "struggle",
+      "file": "struggle.webp",
+      "origin": [
+        168.0,
+        277
+      ],
+      "visible_px": [
+        336,
+        277
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 32020
+    },
+    {
+      "key": "walk1",
+      "file": "walk1.webp",
+      "origin": [
+        180.0,
+        502
+      ],
+      "visible_px": [
+        360,
+        502
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 53454
+    },
+    {
+      "key": "walk2",
+      "file": "walk2.webp",
+      "origin": [
+        189.0,
+        504
+      ],
+      "visible_px": [
+        378,
+        504
+      ],
+      "logical_scale": "RYOMA_HEIGHT / 504",
+      "bytes": 82594
+    }
+  ],
+  "voices": {
+    "voice_attack_normal": {
+      "file": "voice_attack_normal.mp3",
+      "source_start_seconds": 6.86,
+      "source_duration_seconds": 0.58,
+      "format": "MP3 24 kHz mono 96 kbps",
+      "bytes": 8290
+    },
+    "voice_attack_strong": {
+      "file": "voice_attack_strong.mp3",
+      "source_start_seconds": 7.44,
+      "source_duration_seconds": 0.6,
+      "format": "MP3 24 kHz mono 96 kbps",
+      "bytes": 8290
+    },
+    "voice_hurt": {
+      "file": "voice_hurt.mp3",
+      "source_start_seconds": 8.02,
+      "source_duration_seconds": 0.78,
+      "format": "MP3 24 kHz mono 96 kbps",
+      "bytes": 10594
+    },
+    "voice_victory": {
+      "file": "voice_victory.mp3",
+      "source_start_seconds": 5.42,
+      "source_duration_seconds": 1.48,
+      "format": "MP3 24 kHz mono 96 kbps",
+      "bytes": 18946
+    }
+  }
+}

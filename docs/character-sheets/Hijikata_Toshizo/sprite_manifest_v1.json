@@ -1,0 +1,581 @@
+{
+  "character": "Hijikata Toshizo",
+  "reference_visible_height_px": 504,
+  "target_visible_height_game_px": 210,
+  "frame_count": 26,
+  "anchor": "horizontal center of alpha crop; lowest alpha edge at floor",
+  "frames": [
+    {
+      "pose": "clash_push",
+      "file": "assets/hijikata/clash_push.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_clash_push_source.png",
+      "source_canvas": [
+        1497,
+        1010
+      ],
+      "alpha_bbox_threshold_12": [
+        1,
+        1,
+        1496,
+        1009
+      ],
+      "runtime_dimensions": [
+        640,
+        432
+      ],
+      "origin_x": 320.0,
+      "origin_y": 432,
+      "bytes": 43488
+    },
+    {
+      "pose": "clash_vertical",
+      "file": "assets/hijikata/clash_vertical.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_clash_vertical_source.png",
+      "source_canvas": [
+        1082,
+        1369
+      ],
+      "alpha_bbox_threshold_12": [
+        1,
+        1,
+        1081,
+        1367
+      ],
+      "runtime_dimensions": [
+        398,
+        504
+      ],
+      "origin_x": 199.0,
+      "origin_y": 504,
+      "bytes": 33896
+    },
+    {
+      "pose": "down",
+      "file": "assets/hijikata/down.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_down_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        6,
+        0,
+        512,
+        411
+      ],
+      "runtime_dimensions": [
+        506,
+        411
+      ],
+      "origin_x": 253.0,
+      "origin_y": 411,
+      "bytes": 44698
+    },
+    {
+      "pose": "getup",
+      "file": "assets/hijikata/getup.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_getup_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        30,
+        31,
+        462,
+        502
+      ],
+      "runtime_dimensions": [
+        432,
+        471
+      ],
+      "origin_x": 216.0,
+      "origin_y": 471,
+      "bytes": 49660
+    },
+    {
+      "pose": "guard_high",
+      "file": "assets/hijikata/guard_high.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_high_source.png",
+      "source_canvas": [
+        998,
+        1430
+      ],
+      "alpha_bbox_threshold_12": [
+        1,
+        2,
+        997,
+        1429
+      ],
+      "runtime_dimensions": [
+        352,
+        504
+      ],
+      "origin_x": 176.0,
+      "origin_y": 504,
+      "bytes": 35450
+    },
+    {
+      "pose": "guard_high_walk1",
+      "file": "assets/hijikata/guard_high_walk1.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_high_walk1_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        95,
+        4,
+        383,
+        512
+      ],
+      "runtime_dimensions": [
+        286,
+        504
+      ],
+      "origin_x": 143.0,
+      "origin_y": 504,
+      "bytes": 41938
+    },
+    {
+      "pose": "guard_high_walk2",
+      "file": "assets/hijikata/guard_high_walk2.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_high_walk2_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        97,
+        1,
+        374,
+        512
+      ],
+      "runtime_dimensions": [
+        273,
+        504
+      ],
+      "origin_x": 136.5,
+      "origin_y": 504,
+      "bytes": 38908
+    },
+    {
+      "pose": "guard_low",
+      "file": "assets/hijikata/guard_low.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_low_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        39,
+        31,
+        473,
+        502
+      ],
+      "runtime_dimensions": [
+        434,
+        471
+      ],
+      "origin_x": 217.0,
+      "origin_y": 471,
+      "bytes": 36020
+    },
+    {
+      "pose": "guard_low_walk1",
+      "file": "assets/hijikata/guard_low_walk1.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_low_walk1_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        22,
+        14,
+        499,
+        508
+      ],
+      "runtime_dimensions": [
+        477,
+        494
+      ],
+      "origin_x": 238.5,
+      "origin_y": 494,
+      "bytes": 41924
+    },
+    {
+      "pose": "guard_low_walk2",
+      "file": "assets/hijikata/guard_low_walk2.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_low_walk2_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        28,
+        14,
+        503,
+        509
+      ],
+      "runtime_dimensions": [
+        475,
+        495
+      ],
+      "origin_x": 237.5,
+      "origin_y": 495,
+      "bytes": 40958
+    },
+    {
+      "pose": "guard_mid_walk1",
+      "file": "assets/hijikata/guard_mid_walk1.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_mid_walk1_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        67,
+        13,
+        494,
+        507
+      ],
+      "runtime_dimensions": [
+        427,
+        494
+      ],
+      "origin_x": 213.5,
+      "origin_y": 494,
+      "bytes": 39800
+    },
+    {
+      "pose": "guard_mid_walk2",
+      "file": "assets/hijikata/guard_mid_walk2.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_guard_mid_walk2_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        69,
+        15,
+        479,
+        506
+      ],
+      "runtime_dimensions": [
+        410,
+        491
+      ],
+      "origin_x": 205.0,
+      "origin_y": 491,
+      "bytes": 38426
+    },
+    {
+      "pose": "high_attack",
+      "file": "assets/hijikata/high_attack.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_high_attack_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        0,
+        41,
+        510,
+        501
+      ],
+      "runtime_dimensions": [
+        510,
+        460
+      ],
+      "origin_x": 255.0,
+      "origin_y": 460,
+      "bytes": 46472
+    },
+    {
+      "pose": "high_windup",
+      "file": "assets/hijikata/high_windup.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_high_windup_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        49,
+        3,
+        512,
+        503
+      ],
+      "runtime_dimensions": [
+        463,
+        500
+      ],
+      "origin_x": 231.5,
+      "origin_y": 500,
+      "bytes": 47116
+    },
+    {
+      "pose": "hit",
+      "file": "assets/hijikata/hit.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_hit_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        75,
+        10,
+        469,
+        512
+      ],
+      "runtime_dimensions": [
+        394,
+        502
+      ],
+      "origin_x": 197.0,
+      "origin_y": 502,
+      "bytes": 46402
+    },
+    {
+      "pose": "jumpcut",
+      "file": "assets/hijikata/jumpcut.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_jumpcut_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        63,
+        0,
+        512,
+        511
+      ],
+      "runtime_dimensions": [
+        443,
+        504
+      ],
+      "origin_x": 221.5,
+      "origin_y": 504,
+      "bytes": 51612
+    },
+    {
+      "pose": "launch",
+      "file": "assets/hijikata/launch.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_launch_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        5,
+        22,
+        481,
+        512
+      ],
+      "runtime_dimensions": [
+        476,
+        490
+      ],
+      "origin_x": 238.0,
+      "origin_y": 490,
+      "bytes": 58018
+    },
+    {
+      "pose": "low_slash",
+      "file": "assets/hijikata/low_slash.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_low_slash_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        0,
+        62,
+        510,
+        512
+      ],
+      "runtime_dimensions": [
+        510,
+        450
+      ],
+      "origin_x": 255.0,
+      "origin_y": 450,
+      "bytes": 45346
+    },
+    {
+      "pose": "mid_guard",
+      "file": "assets/hijikata/mid_guard.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_mid_guard_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        119,
+        4,
+        446,
+        508
+      ],
+      "runtime_dimensions": [
+        327,
+        504
+      ],
+      "origin_x": 163.5,
+      "origin_y": 504,
+      "bytes": 32038
+    },
+    {
+      "pose": "mid_thrust",
+      "file": "assets/hijikata/mid_thrust.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_mid_thrust_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        3,
+        10,
+        512,
+        512
+      ],
+      "runtime_dimensions": [
+        509,
+        502
+      ],
+      "origin_x": 254.5,
+      "origin_y": 502,
+      "bytes": 50362
+    },
+    {
+      "pose": "pistol",
+      "file": "assets/hijikata/pistol.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_pistol_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        0,
+        0,
+        451,
+        512
+      ],
+      "runtime_dimensions": [
+        444,
+        504
+      ],
+      "origin_x": 222.0,
+      "origin_y": 504,
+      "bytes": 57642
+    },
+    {
+      "pose": "run1",
+      "file": "assets/hijikata/run1.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_run1_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        37,
+        23,
+        486,
+        506
+      ],
+      "runtime_dimensions": [
+        449,
+        483
+      ],
+      "origin_x": 224.5,
+      "origin_y": 483,
+      "bytes": 39702
+    },
+    {
+      "pose": "run2",
+      "file": "assets/hijikata/run2.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_run2_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        61,
+        12,
+        467,
+        508
+      ],
+      "runtime_dimensions": [
+        406,
+        496
+      ],
+      "origin_x": 203.0,
+      "origin_y": 496,
+      "bytes": 38838
+    },
+    {
+      "pose": "struggle",
+      "file": "assets/hijikata/struggle.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_struggle_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "runtime_dimensions": [
+        504,
+        504
+      ],
+      "origin_x": 252.0,
+      "origin_y": 504,
+      "bytes": 52816
+    },
+    {
+      "pose": "walk1",
+      "file": "assets/hijikata/walk1.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_walk1_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        107,
+        5,
+        415,
+        509
+      ],
+      "runtime_dimensions": [
+        308,
+        504
+      ],
+      "origin_x": 154.0,
+      "origin_y": 504,
+      "bytes": 29052
+    },
+    {
+      "pose": "walk2",
+      "file": "assets/hijikata/walk2.webp",
+      "source": "docs/character-sheets/Hijikata_Toshizo/source_frames/hijikata_walk2_source.png",
+      "source_canvas": [
+        512,
+        512
+      ],
+      "alpha_bbox_threshold_12": [
+        107,
+        4,
+        414,
+        511
+      ],
+      "runtime_dimensions": [
+        305,
+        504
+      ],
+      "origin_x": 152.5,
+      "origin_y": 504,
+      "bytes": 36404
+    }
+  ]
+}

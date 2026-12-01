@@ -32,6 +32,6 @@
 
 ## Ver.0.0.142 — 2026-12-02
 - Fixed title mode-button selection: removed the 1.055x transform from hover/selected states; gold glow and brightness feedback remain without enlarging the button artwork.
-- Checks: both 1P/2P button CSS selectors no longer scale the image; public-page interaction check pending.
+- Checks: both 1P/2P selections retain the 84 × 137px button size with computed transform none; public Pages flow verified for both buttons entering the correct player-selection screen.
 - Drive first: complete 336-entry package saved to “Ver.0.0.142 選択ボタン拡大修正” before the GitHub update.
-- GitHub: index.html updated on main in commit 08c609cd89af16d9e9bec24ea2001cf144529fc4; Pages verification pending.
+- GitHub: index.html updated on main in commit 08c609cd89af16d9e9bec24ea2001cf144529fc4; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=142&fresh=20261202-nobuttonscale; both buttons retained their normal size and opened player selection.

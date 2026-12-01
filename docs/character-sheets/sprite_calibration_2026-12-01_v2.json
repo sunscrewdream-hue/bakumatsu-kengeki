@@ -1,0 +1,1546 @@
+{
+  "version": 1,
+  "reference": "坂本龍馬の立ち姿を210pxとして比較",
+  "presets": [
+    {
+      "character": "hijikata",
+      "pose": "clash_push",
+      "height": 178,
+      "width": 100,
+      "x": -62,
+      "y": 2,
+      "role": "player",
+      "key": "hijikata.clash_push"
+    },
+    {
+      "character": "hijikata",
+      "pose": "clash_vertical",
+      "height": 231,
+      "width": 100,
+      "x": -16,
+      "y": 5,
+      "role": "player",
+      "key": "hijikata.clash_vertical"
+    },
+    {
+      "character": "hijikata",
+      "pose": "down",
+      "height": 97,
+      "width": 100,
+      "x": -12,
+      "y": 14,
+      "role": "player",
+      "key": "hijikata.down"
+    },
+    {
+      "character": "hijikata",
+      "pose": "getup",
+      "height": 180,
+      "width": 100,
+      "x": 0,
+      "y": 11,
+      "role": "player",
+      "key": "hijikata.getup"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_high",
+      "height": 232,
+      "width": 100,
+      "x": 0,
+      "y": 2,
+      "role": "player",
+      "key": "hijikata.guard_high"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_high_walk1",
+      "height": 227,
+      "width": 100,
+      "x": -14,
+      "y": 2,
+      "role": "player",
+      "key": "hijikata.guard_high_walk1"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_high_walk2",
+      "height": 231,
+      "width": 100,
+      "x": 0,
+      "y": 2,
+      "role": "player",
+      "key": "hijikata.guard_high_walk2"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_low",
+      "height": 195,
+      "width": 100,
+      "x": -5,
+      "y": 3,
+      "role": "player",
+      "key": "hijikata.guard_low"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_low_walk1",
+      "height": 207,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "hijikata.guard_low_walk1"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_mid_walk1",
+      "height": 210,
+      "width": 100,
+      "x": 15,
+      "y": 0,
+      "role": "player",
+      "key": "hijikata.guard_mid_walk1"
+    },
+    {
+      "character": "hijikata",
+      "pose": "guard_mid_walk2",
+      "height": 210,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "hijikata.guard_mid_walk2"
+    },
+    {
+      "character": "hijikata",
+      "pose": "high_attack",
+      "height": 210,
+      "width": 100,
+      "x": 45,
+      "y": 3,
+      "role": "player",
+      "key": "hijikata.high_attack"
+    },
+    {
+      "character": "hijikata",
+      "pose": "high_windup",
+      "height": 225,
+      "width": 100,
+      "x": 0,
+      "y": 6,
+      "role": "player",
+      "key": "hijikata.high_windup"
+    },
+    {
+      "character": "hijikata",
+      "pose": "hit",
+      "height": 206,
+      "width": 100,
+      "x": 0,
+      "y": -8,
+      "role": "player",
+      "key": "hijikata.hit"
+    },
+    {
+      "character": "hijikata",
+      "pose": "jumpcut",
+      "height": 222,
+      "width": 100,
+      "x": 0,
+      "y": -28,
+      "role": "player",
+      "key": "hijikata.jumpcut"
+    },
+    {
+      "character": "hijikata",
+      "pose": "launch",
+      "height": 189,
+      "width": 100,
+      "x": -12,
+      "y": -5,
+      "role": "player",
+      "key": "hijikata.launch"
+    },
+    {
+      "character": "hijikata",
+      "pose": "low_slash",
+      "height": 168,
+      "width": 100,
+      "x": 17,
+      "y": 4,
+      "role": "player",
+      "key": "hijikata.low_slash"
+    },
+    {
+      "character": "hijikata",
+      "pose": "mid_guard",
+      "height": 241,
+      "width": 100,
+      "x": 9,
+      "y": 1,
+      "role": "player",
+      "key": "hijikata.mid_guard"
+    },
+    {
+      "character": "hijikata",
+      "pose": "mid_thrust",
+      "height": 205,
+      "width": 100,
+      "x": 36,
+      "y": 7,
+      "role": "player",
+      "key": "hijikata.mid_thrust"
+    },
+    {
+      "character": "hijikata",
+      "pose": "run2",
+      "height": 215,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "hijikata.run2"
+    },
+    {
+      "character": "hijikata",
+      "pose": "struggle",
+      "height": 113,
+      "width": 100,
+      "x": 0,
+      "y": 11,
+      "role": "player",
+      "key": "hijikata.struggle"
+    },
+    {
+      "character": "hijikata",
+      "pose": "walk1",
+      "height": 244,
+      "width": 100,
+      "x": 0,
+      "y": 9,
+      "role": "player",
+      "key": "hijikata.walk1"
+    },
+    {
+      "character": "hijikata",
+      "pose": "walk2",
+      "height": 238,
+      "width": 100,
+      "x": 13,
+      "y": 4,
+      "role": "player",
+      "key": "hijikata.walk2"
+    },
+    {
+      "character": "katsura",
+      "pose": "clash_push",
+      "height": 210,
+      "width": 100,
+      "x": -16,
+      "y": 4,
+      "role": "player",
+      "key": "katsura.clash_push"
+    },
+    {
+      "character": "katsura",
+      "pose": "clash_vertical",
+      "height": 210,
+      "width": 100,
+      "x": -13,
+      "y": 6,
+      "role": "player",
+      "key": "katsura.clash_vertical"
+    },
+    {
+      "character": "katsura",
+      "pose": "down",
+      "height": 112,
+      "width": 100,
+      "x": 0,
+      "y": 33,
+      "role": "player",
+      "key": "katsura.down"
+    },
+    {
+      "character": "katsura",
+      "pose": "getup",
+      "height": 157,
+      "width": 100,
+      "x": 0,
+      "y": 11,
+      "role": "player",
+      "key": "katsura.getup"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_high_walk1",
+      "height": 210,
+      "width": 100,
+      "x": 12,
+      "y": 0,
+      "role": "player",
+      "key": "katsura.guard_high_walk1"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_high_walk2",
+      "height": 210,
+      "width": 100,
+      "x": -5,
+      "y": 0,
+      "role": "player",
+      "key": "katsura.guard_high_walk2"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_low",
+      "height": 192,
+      "width": 100,
+      "x": 0,
+      "y": 11,
+      "role": "player",
+      "key": "katsura.guard_low"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_low_walk1",
+      "height": 199,
+      "width": 100,
+      "x": 0,
+      "y": 9,
+      "role": "player",
+      "key": "katsura.guard_low_walk1"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_low_walk2",
+      "height": 196,
+      "width": 100,
+      "x": 10,
+      "y": 3,
+      "role": "player",
+      "key": "katsura.guard_low_walk2"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_mid_walk1",
+      "height": 210,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "katsura.guard_mid_walk1"
+    },
+    {
+      "character": "katsura",
+      "pose": "guard_mid_walk2",
+      "height": 210,
+      "width": 100,
+      "x": 13,
+      "y": 1,
+      "role": "player",
+      "key": "katsura.guard_mid_walk2"
+    },
+    {
+      "character": "katsura",
+      "pose": "high_attack",
+      "height": 180,
+      "width": 100,
+      "x": 28,
+      "y": 5,
+      "role": "player",
+      "key": "katsura.high_attack"
+    },
+    {
+      "character": "katsura",
+      "pose": "high_windup",
+      "height": 220,
+      "width": 100,
+      "x": -20,
+      "y": 6,
+      "role": "player",
+      "key": "katsura.high_windup"
+    },
+    {
+      "character": "katsura",
+      "pose": "jumpcut",
+      "height": 198,
+      "width": 100,
+      "x": 11,
+      "y": -60,
+      "role": "player",
+      "key": "katsura.jumpcut"
+    },
+    {
+      "character": "katsura",
+      "pose": "low_slash",
+      "height": 191,
+      "width": 100,
+      "x": 34,
+      "y": 18,
+      "role": "player",
+      "key": "katsura.low_slash"
+    },
+    {
+      "character": "katsura",
+      "pose": "mid_guard",
+      "height": 228,
+      "width": 100,
+      "x": 0,
+      "y": 6,
+      "role": "player",
+      "key": "katsura.mid_guard"
+    },
+    {
+      "character": "katsura",
+      "pose": "mid_thrust",
+      "height": 188,
+      "width": 100,
+      "x": 55,
+      "y": 0,
+      "role": "player",
+      "key": "katsura.mid_thrust"
+    },
+    {
+      "character": "katsura",
+      "pose": "run1",
+      "height": 193,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "katsura.run1"
+    },
+    {
+      "character": "katsura",
+      "pose": "run2",
+      "height": 192,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "katsura.run2"
+    },
+    {
+      "character": "katsura",
+      "pose": "struggle",
+      "height": 123,
+      "width": 100,
+      "x": 0,
+      "y": 12,
+      "role": "player",
+      "key": "katsura.struggle"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_high",
+      "height": 245,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "kirino.guard_high"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_high_walk1",
+      "height": 258,
+      "width": 100,
+      "x": 0,
+      "y": 5,
+      "role": "player",
+      "key": "kirino.guard_high_walk1"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_high_walk2",
+      "height": 255,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_high_walk2"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_low",
+      "height": 206,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_low"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_low_walk1",
+      "height": 230,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_low_walk1"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_low_walk2",
+      "height": 232,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_low_walk2"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_mid_walk1",
+      "height": 236,
+      "width": 100,
+      "x": 17,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_mid_walk1"
+    },
+    {
+      "character": "kirino",
+      "pose": "guard_mid_walk2",
+      "height": 228,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.guard_mid_walk2"
+    },
+    {
+      "character": "kirino",
+      "pose": "high_attack",
+      "height": 247,
+      "width": 100,
+      "x": 23,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.high_attack"
+    },
+    {
+      "character": "kirino",
+      "pose": "high_attack2",
+      "height": 231,
+      "width": 100,
+      "x": 32,
+      "y": 5,
+      "role": "player",
+      "key": "kirino.high_attack2"
+    },
+    {
+      "character": "kirino",
+      "pose": "high_recover",
+      "height": 232,
+      "width": 100,
+      "x": 29,
+      "y": 2,
+      "role": "player",
+      "key": "kirino.high_recover"
+    },
+    {
+      "character": "kirino",
+      "pose": "high_windup",
+      "height": 247,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.high_windup"
+    },
+    {
+      "character": "kirino",
+      "pose": "hit",
+      "height": 227,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "kirino.hit"
+    },
+    {
+      "character": "kirino",
+      "pose": "jump_land",
+      "height": 192,
+      "width": 100,
+      "x": 6,
+      "y": 4,
+      "role": "player",
+      "key": "kirino.jump_land"
+    },
+    {
+      "character": "kirino",
+      "pose": "jumpcut",
+      "height": 220,
+      "width": 100,
+      "x": 0,
+      "y": -39,
+      "role": "player",
+      "key": "kirino.jumpcut"
+    },
+    {
+      "character": "kirino",
+      "pose": "jumpcut2",
+      "height": 195,
+      "width": 100,
+      "x": 7,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.jumpcut2"
+    },
+    {
+      "character": "kirino",
+      "pose": "low_slash",
+      "height": 183,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.low_slash"
+    },
+    {
+      "character": "kirino",
+      "pose": "mid_guard",
+      "height": 242,
+      "width": 100,
+      "x": 37,
+      "y": 4,
+      "role": "player",
+      "key": "kirino.mid_guard"
+    },
+    {
+      "character": "kirino",
+      "pose": "mid_thrust",
+      "height": 227,
+      "width": 100,
+      "x": 0,
+      "y": 1,
+      "role": "player",
+      "key": "kirino.mid_thrust"
+    },
+    {
+      "character": "kirino",
+      "pose": "mid_thrust2",
+      "height": 212,
+      "width": 100,
+      "x": 30,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.mid_thrust2"
+    },
+    {
+      "character": "kirino",
+      "pose": "mid_windup",
+      "height": 232,
+      "width": 100,
+      "x": 0,
+      "y": -2,
+      "role": "player",
+      "key": "kirino.mid_windup"
+    },
+    {
+      "character": "kirino",
+      "pose": "pistol",
+      "height": 256,
+      "width": 100,
+      "x": 30,
+      "y": 7,
+      "role": "player",
+      "key": "kirino.pistol"
+    },
+    {
+      "character": "kirino",
+      "pose": "run1",
+      "height": 228,
+      "width": 100,
+      "x": -37,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.run1"
+    },
+    {
+      "character": "kirino",
+      "pose": "run2",
+      "height": 235,
+      "width": 100,
+      "x": -20,
+      "y": 5,
+      "role": "player",
+      "key": "kirino.run2"
+    },
+    {
+      "character": "kirino",
+      "pose": "walk1",
+      "height": 244,
+      "width": 100,
+      "x": 0,
+      "y": 2,
+      "role": "player",
+      "key": "kirino.walk1"
+    },
+    {
+      "character": "kirino",
+      "pose": "walk2",
+      "height": 243,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kirino.walk2"
+    },
+    {
+      "character": "kondo",
+      "pose": "clash_push",
+      "height": 210,
+      "width": 100,
+      "x": -58,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.clash_push"
+    },
+    {
+      "character": "kondo",
+      "pose": "clash_vertical",
+      "height": 210,
+      "width": 100,
+      "x": -8,
+      "y": 4,
+      "role": "player",
+      "key": "kondo.clash_vertical"
+    },
+    {
+      "character": "kondo",
+      "pose": "down",
+      "height": 105,
+      "width": 100,
+      "x": 0,
+      "y": 27,
+      "role": "player",
+      "key": "kondo.down"
+    },
+    {
+      "character": "kondo",
+      "pose": "getup",
+      "height": 157,
+      "width": 100,
+      "x": -27,
+      "y": 18,
+      "role": "player",
+      "key": "kondo.getup"
+    },
+    {
+      "character": "kondo",
+      "pose": "guard_low",
+      "height": 198,
+      "width": 100,
+      "x": 0,
+      "y": 5,
+      "role": "player",
+      "key": "kondo.guard_low"
+    },
+    {
+      "character": "kondo",
+      "pose": "high_attack",
+      "height": 201,
+      "width": 100,
+      "x": 36,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.high_attack"
+    },
+    {
+      "character": "kondo",
+      "pose": "hit",
+      "height": 210,
+      "width": 100,
+      "x": -9,
+      "y": 11,
+      "role": "player",
+      "key": "kondo.hit"
+    },
+    {
+      "character": "kondo",
+      "pose": "jumpcut",
+      "height": 202,
+      "width": 100,
+      "x": 24,
+      "y": -52,
+      "role": "player",
+      "key": "kondo.jumpcut"
+    },
+    {
+      "character": "kondo",
+      "pose": "low_slash",
+      "height": 190,
+      "width": 100,
+      "x": 12,
+      "y": 6,
+      "role": "player",
+      "key": "kondo.low_slash"
+    },
+    {
+      "character": "kondo",
+      "pose": "mid_guard",
+      "height": 224,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "kondo.mid_guard"
+    },
+    {
+      "character": "kondo",
+      "pose": "mid_thrust",
+      "height": 200,
+      "width": 100,
+      "x": 35,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.mid_thrust"
+    },
+    {
+      "character": "kondo",
+      "pose": "pistol",
+      "height": 238,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "kondo.pistol"
+    },
+    {
+      "character": "kondo",
+      "pose": "run1",
+      "height": 193,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.run1"
+    },
+    {
+      "character": "kondo",
+      "pose": "run2",
+      "height": 197,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.run2"
+    },
+    {
+      "character": "kondo",
+      "pose": "struggle",
+      "height": 158,
+      "width": 100,
+      "x": 0,
+      "y": 60,
+      "role": "player",
+      "key": "kondo.struggle"
+    },
+    {
+      "character": "kondo",
+      "pose": "walk1",
+      "height": 215,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "kondo.walk1"
+    },
+    {
+      "character": "okita",
+      "pose": "clash_push",
+      "height": 200,
+      "width": 100,
+      "x": -48,
+      "y": 0,
+      "role": "player",
+      "key": "okita.clash_push"
+    },
+    {
+      "character": "okita",
+      "pose": "clash_vertical",
+      "height": 217,
+      "width": 100,
+      "x": -49,
+      "y": 0,
+      "role": "player",
+      "key": "okita.clash_vertical"
+    },
+    {
+      "character": "okita",
+      "pose": "down",
+      "height": 132,
+      "width": 100,
+      "x": 0,
+      "y": 12,
+      "role": "player",
+      "key": "okita.down"
+    },
+    {
+      "character": "okita",
+      "pose": "getup",
+      "height": 169,
+      "width": 100,
+      "x": 0,
+      "y": 8,
+      "role": "player",
+      "key": "okita.getup"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_high",
+      "height": 251,
+      "width": 100,
+      "x": -7,
+      "y": 4,
+      "role": "player",
+      "key": "okita.guard_high"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_high_walk1",
+      "height": 241,
+      "width": 100,
+      "x": -15,
+      "y": 3,
+      "role": "player",
+      "key": "okita.guard_high_walk1"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_high_walk2",
+      "height": 245,
+      "width": 100,
+      "x": 9,
+      "y": 7,
+      "role": "player",
+      "key": "okita.guard_high_walk2"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_low",
+      "height": 195,
+      "width": 100,
+      "x": 0,
+      "y": 8,
+      "role": "player",
+      "key": "okita.guard_low"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_low_walk1",
+      "height": 210,
+      "width": 100,
+      "x": -14,
+      "y": 0,
+      "role": "player",
+      "key": "okita.guard_low_walk1"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_low_walk2",
+      "height": 210,
+      "width": 100,
+      "x": 6,
+      "y": 0,
+      "role": "player",
+      "key": "okita.guard_low_walk2"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_mid_walk1",
+      "height": 210,
+      "width": 100,
+      "x": -8,
+      "y": 0,
+      "role": "player",
+      "key": "okita.guard_mid_walk1"
+    },
+    {
+      "character": "okita",
+      "pose": "guard_mid_walk2",
+      "height": 210,
+      "width": 100,
+      "x": 13,
+      "y": 0,
+      "role": "player",
+      "key": "okita.guard_mid_walk2"
+    },
+    {
+      "character": "okita",
+      "pose": "high_attack",
+      "height": 210,
+      "width": 100,
+      "x": 41,
+      "y": 7,
+      "role": "player",
+      "key": "okita.high_attack"
+    },
+    {
+      "character": "okita",
+      "pose": "high_windup",
+      "height": 210,
+      "width": 100,
+      "x": -37,
+      "y": 2,
+      "role": "player",
+      "key": "okita.high_windup"
+    },
+    {
+      "character": "okita",
+      "pose": "hit",
+      "height": 179,
+      "width": 100,
+      "x": -46,
+      "y": 7,
+      "role": "player",
+      "key": "okita.hit"
+    },
+    {
+      "character": "okita",
+      "pose": "jumpcut",
+      "height": 193,
+      "width": 100,
+      "x": 0,
+      "y": -57,
+      "role": "player",
+      "key": "okita.jumpcut"
+    },
+    {
+      "character": "okita",
+      "pose": "launch",
+      "height": 173,
+      "width": 100,
+      "x": -27,
+      "y": -10,
+      "role": "player",
+      "key": "okita.launch"
+    },
+    {
+      "character": "okita",
+      "pose": "low_slash",
+      "height": 171,
+      "width": 100,
+      "x": 20,
+      "y": 8,
+      "role": "player",
+      "key": "okita.low_slash"
+    },
+    {
+      "character": "okita",
+      "pose": "mid_guard",
+      "height": 210,
+      "width": 100,
+      "x": 0,
+      "y": 2,
+      "role": "player",
+      "key": "okita.mid_guard"
+    },
+    {
+      "character": "okita",
+      "pose": "mid_thrust",
+      "height": 210,
+      "width": 100,
+      "x": 23,
+      "y": 3,
+      "role": "player",
+      "key": "okita.mid_thrust"
+    },
+    {
+      "character": "okita",
+      "pose": "pistol",
+      "height": 218,
+      "width": 100,
+      "x": -15,
+      "y": 1,
+      "role": "player",
+      "key": "okita.pistol"
+    },
+    {
+      "character": "okita",
+      "pose": "run1",
+      "height": 199,
+      "width": 100,
+      "x": -30,
+      "y": 4,
+      "role": "player",
+      "key": "okita.run1"
+    },
+    {
+      "character": "okita",
+      "pose": "run2",
+      "height": 205,
+      "width": 100,
+      "x": -8,
+      "y": 2,
+      "role": "player",
+      "key": "okita.run2"
+    },
+    {
+      "character": "okita",
+      "pose": "struggle",
+      "height": 129,
+      "width": 100,
+      "x": 0,
+      "y": 20,
+      "role": "player",
+      "key": "okita.struggle"
+    },
+    {
+      "character": "okita",
+      "pose": "walk1",
+      "height": 210,
+      "width": 100,
+      "x": -11,
+      "y": 0,
+      "role": "player",
+      "key": "okita.walk1"
+    },
+    {
+      "character": "okita",
+      "pose": "walk2",
+      "height": 210,
+      "width": 100,
+      "x": 11,
+      "y": 0,
+      "role": "player",
+      "key": "okita.walk2"
+    },
+    {
+      "character": "ryoma",
+      "pose": "clash_push",
+      "height": 210,
+      "width": 100,
+      "x": -44,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.clash_push"
+    },
+    {
+      "character": "ryoma",
+      "pose": "clash_vertical",
+      "height": 210,
+      "width": 100,
+      "x": -37,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.clash_vertical"
+    },
+    {
+      "character": "ryoma",
+      "pose": "down",
+      "height": 101,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.down"
+    },
+    {
+      "character": "ryoma",
+      "pose": "getup",
+      "height": 90,
+      "width": 100,
+      "x": 0,
+      "y": 18,
+      "role": "player",
+      "key": "ryoma.getup"
+    },
+    {
+      "character": "ryoma",
+      "pose": "guard_high",
+      "height": 214,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.guard_high"
+    },
+    {
+      "character": "ryoma",
+      "pose": "guard_low",
+      "height": 188,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.guard_low"
+    },
+    {
+      "character": "ryoma",
+      "pose": "high_attack",
+      "height": 210,
+      "width": 100,
+      "x": 0,
+      "y": -52,
+      "role": "player",
+      "key": "ryoma.high_attack"
+    },
+    {
+      "character": "ryoma",
+      "pose": "high_windup",
+      "height": 222,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.high_windup"
+    },
+    {
+      "character": "ryoma",
+      "pose": "hit",
+      "height": 200,
+      "width": 100,
+      "x": 0,
+      "y": 6,
+      "role": "player",
+      "key": "ryoma.hit"
+    },
+    {
+      "character": "ryoma",
+      "pose": "jumpcut",
+      "height": 162,
+      "width": 100,
+      "x": -5,
+      "y": 6,
+      "role": "player",
+      "key": "ryoma.jumpcut"
+    },
+    {
+      "character": "ryoma",
+      "pose": "launch",
+      "height": 177,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.launch"
+    },
+    {
+      "character": "ryoma",
+      "pose": "low_slash",
+      "height": 152,
+      "width": 100,
+      "x": 44,
+      "y": 4,
+      "role": "player",
+      "key": "ryoma.low_slash"
+    },
+    {
+      "character": "ryoma",
+      "pose": "mid_guard",
+      "height": 210,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "ryoma.mid_guard"
+    },
+    {
+      "character": "ryoma",
+      "pose": "mid_thrust",
+      "height": 205,
+      "width": 100,
+      "x": 51,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.mid_thrust"
+    },
+    {
+      "character": "ryoma",
+      "pose": "mid_windup",
+      "height": 205,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.mid_windup"
+    },
+    {
+      "character": "ryoma",
+      "pose": "run1",
+      "height": 192,
+      "width": 100,
+      "x": -35,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.run1"
+    },
+    {
+      "character": "ryoma",
+      "pose": "struggle",
+      "height": 90,
+      "width": 100,
+      "x": 0,
+      "y": 16,
+      "role": "player",
+      "key": "ryoma.struggle"
+    },
+    {
+      "character": "takasugi",
+      "pose": "clash_push",
+      "height": 205,
+      "width": 100,
+      "x": -80,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.clash_push"
+    },
+    {
+      "character": "takasugi",
+      "pose": "clash_vertical",
+      "height": 224,
+      "width": 100,
+      "x": -72,
+      "y": 2,
+      "role": "player",
+      "key": "takasugi.clash_vertical"
+    },
+    {
+      "character": "takasugi",
+      "pose": "down",
+      "height": 63,
+      "width": 100,
+      "x": -3,
+      "y": 10,
+      "role": "player",
+      "key": "takasugi.down"
+    },
+    {
+      "character": "takasugi",
+      "pose": "getup",
+      "height": 141,
+      "width": 100,
+      "x": -23,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.getup"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high",
+      "height": 246,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "takasugi.guard_high"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high_walk1",
+      "height": 255,
+      "width": 100,
+      "x": -29,
+      "y": 6,
+      "role": "player",
+      "key": "takasugi.guard_high_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high_walk2",
+      "height": 257,
+      "width": 100,
+      "x": -7,
+      "y": 6,
+      "role": "player",
+      "key": "takasugi.guard_high_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low",
+      "height": 196,
+      "width": 100,
+      "x": 14,
+      "y": 1,
+      "role": "player",
+      "key": "takasugi.guard_low"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low_walk1",
+      "height": 229,
+      "width": 100,
+      "x": -21,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.guard_low_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low_walk2",
+      "height": 229,
+      "width": 100,
+      "x": 7,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.guard_low_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_mid_walk1",
+      "height": 240,
+      "width": 100,
+      "x": -7,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.guard_mid_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_mid_walk2",
+      "height": 234,
+      "width": 100,
+      "x": 20,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.guard_mid_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "high_attack",
+      "height": 210,
+      "width": 100,
+      "x": 52,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.high_attack"
+    },
+    {
+      "character": "takasugi",
+      "pose": "high_windup",
+      "height": 234,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.high_windup"
+    },
+    {
+      "character": "takasugi",
+      "pose": "hit",
+      "height": 208,
+      "width": 100,
+      "x": 0,
+      "y": 5,
+      "role": "player",
+      "key": "takasugi.hit"
+    },
+    {
+      "character": "takasugi",
+      "pose": "jumpcut",
+      "height": 216,
+      "width": 100,
+      "x": 24,
+      "y": -28,
+      "role": "player",
+      "key": "takasugi.jumpcut"
+    },
+    {
+      "character": "takasugi",
+      "pose": "launch",
+      "height": 210,
+      "width": 100,
+      "x": -53,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.launch"
+    },
+    {
+      "character": "takasugi",
+      "pose": "low_slash",
+      "height": 167,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.low_slash"
+    },
+    {
+      "character": "takasugi",
+      "pose": "mid_guard",
+      "height": 266,
+      "width": 100,
+      "x": 11,
+      "y": 6,
+      "role": "player",
+      "key": "takasugi.mid_guard"
+    },
+    {
+      "character": "takasugi",
+      "pose": "mid_thrust",
+      "height": 210,
+      "width": 100,
+      "x": 37,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.mid_thrust"
+    },
+    {
+      "character": "takasugi",
+      "pose": "pistol",
+      "height": 235,
+      "width": 100,
+      "x": -9,
+      "y": 6,
+      "role": "player",
+      "key": "takasugi.pistol"
+    },
+    {
+      "character": "takasugi",
+      "pose": "run1",
+      "height": 200,
+      "width": 100,
+      "x": -6,
+      "y": 2,
+      "role": "player",
+      "key": "takasugi.run1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "run2",
+      "height": 182,
+      "width": 100,
+      "x": -43,
+      "y": 9,
+      "role": "player",
+      "key": "takasugi.run2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "struggle",
+      "height": 101,
+      "width": 100,
+      "x": 0,
+      "y": 20,
+      "role": "player",
+      "key": "takasugi.struggle"
+    },
+    {
+      "character": "takasugi",
+      "pose": "walk1",
+      "height": 226,
+      "width": 100,
+      "x": 0,
+      "y": 6,
+      "role": "player",
+      "key": "takasugi.walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "walk2",
+      "height": 222,
+      "width": 100,
+      "x": 8,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.walk2"
+    }
+  ]
+}

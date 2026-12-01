@@ -35,3 +35,10 @@
 - Checks: both 1P/2P selections retain the 84 × 137px button size with computed transform none; public Pages flow verified for both buttons entering the correct player-selection screen.
 - Drive first: complete 336-entry package saved to “Ver.0.0.142 選択ボタン拡大修正” before the GitHub update.
 - GitHub: index.html updated on main in commit 08c609cd89af16d9e9bec24ea2001cf144529fc4; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=142&fresh=20261202-nobuttonscale; both buttons retained their normal size and opened player selection.
+
+## Ver.0.0.143 — 2026-12-02
+- Restored the intended 1.055x hover/selected enlargement and gold glow on the title mode cards.
+- Fixed the unintended brown rectangle during press: the global pressed-button background now excludes mode cards; mode-card pressed state keeps its transparent backing so the wood image remains visible.
+- Checks: 1P/2P share the same restored highlight; public press-state check pending.
+- Drive first: complete package and app files saved under “Ver.0.0.143 押下時の背景上書き修正” before GitHub.
+- GitHub: index.html updated on main in commit 2f8563997dd6a1ca45797ac12c7245980c379e48; Pages verification pending.

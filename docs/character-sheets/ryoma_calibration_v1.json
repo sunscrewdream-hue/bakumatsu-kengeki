@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reference": "坂本龍馬の立ち姿を210pxとして比較",
+  "poses": {
+    "down": {
+      "height": 95,
+      "x": 0,
+      "y": 0
+    },
+    "getup": {
+      "height": 90,
+      "x": 0,
+      "y": 0
+    },
+    "struggle": {
+      "height": 90,
+      "x": 0,
+      "y": 0
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "reference": "坂本龍馬の立ち姿を210pxとして比較",
+  "poses": {
+    "clash_push": {
+      "height": 210,
+      "x": -64,
+      "y": 8
+    },
+    "clash_vertical": {
+      "height": 224,
+      "x": -62,
+      "y": 2
+    },
+    "down": {
+      "height": 65,
+      "x": 11,
+      "y": 0
+    },
+    "getup": {
+      "height": 144,
+      "x": -14,
+      "y": 0
+    },
+    "guard_high": {
+      "height": 251,
+      "x": 0,
+      "y": 3
+    },
+    "guard_high_walk1": {
+      "height": 255,
+      "x": -9,
+      "y": 0
+    },
+    "guard_high_walk2": {
+      "height": 257,
+      "x": 0,
+      "y": 0
+    },
+    "guard_low": {
+      "height": 196,
+      "x": 14,
+      "y": 1
+    },
+    "guard_low_walk1": {
+      "height": 229,
+      "x": 0,
+      "y": 4
+    },
+    "guard_low_walk2": {
+      "height": 229,
+      "x": 3,
+      "y": 4
+    },
+    "guard_mid_walk1": {
+      "height": 240,
+      "x": 7,
+      "y": 8
+    },
+    "guard_mid_walk2": {
+      "height": 234,
+      "x": 10,
+      "y": 8
+    },
+    "high_attack": {
+      "height": 210,
+      "x": 31,
+      "y": 0
+    },
+    "high_windup": {
+      "height": 234,
+      "x": 0,
+      "y": 0
+    },
+    "hit": {
+      "height": 203,
+      "x": 0,
+      "y": 0
+    },
+    "jumpcut": {
+      "height": 216,
+      "x": 24,
+      "y": -28
+    },
+    "launch": {
+      "height": 210,
+      "x": -21,
+      "y": 0
+    },
+    "low_slash": {
+      "height": 167,
+      "x": 0,
+      "y": 4
+    },
+    "mid_guard": {
+      "height": 223,
+      "x": 0,
+      "y": 0
+    },
+    "pistol": {
+      "height": 214,
+      "x": 23,
+      "y": 0
+    },
+    "run1": {
+      "height": 207,
+      "x": -27,
+      "y": 0
+    },
+    "run2": {
+      "height": 197,
+      "x": -34,
+      "y": 9
+    },
+    "struggle": {
+      "height": 106,
+      "x": 0,
+      "y": 20
+    },
+    "walk1": {
+      "height": 219,
+      "x": 4,
+      "y": 0
+    },
+    "walk2": {
+      "height": 222,
+      "x": 0,
+      "y": 0
+    }
+  }
+}

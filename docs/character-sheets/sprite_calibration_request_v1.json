@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "reference": "坂本龍馬の立ち姿を210pxとして比較",
+  "presets": [
+    {
+      "character": "ryoma",
+      "pose": "down",
+      "height": 95,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.down"
+    },
+    {
+      "character": "ryoma",
+      "pose": "getup",
+      "height": 90,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.getup"
+    },
+    {
+      "character": "ryoma",
+      "pose": "struggle",
+      "height": 90,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "ryoma.struggle"
+    },
+    {
+      "character": "takasugi",
+      "pose": "clash_push",
+      "height": 210,
+      "width": 100,
+      "x": -64,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.clash_push"
+    },
+    {
+      "character": "takasugi",
+      "pose": "clash_vertical",
+      "height": 224,
+      "width": 100,
+      "x": -62,
+      "y": 2,
+      "role": "player",
+      "key": "takasugi.clash_vertical"
+    },
+    {
+      "character": "takasugi",
+      "pose": "down",
+      "height": 65,
+      "width": 100,
+      "x": 11,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.down"
+    },
+    {
+      "character": "takasugi",
+      "pose": "getup",
+      "height": 144,
+      "width": 100,
+      "x": -14,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.getup"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high",
+      "height": 251,
+      "width": 100,
+      "x": 0,
+      "y": 3,
+      "role": "player",
+      "key": "takasugi.guard_high"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high_walk1",
+      "height": 255,
+      "width": 100,
+      "x": -9,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.guard_high_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_high_walk2",
+      "height": 257,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.guard_high_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low",
+      "height": 196,
+      "width": 100,
+      "x": 14,
+      "y": 1,
+      "role": "player",
+      "key": "takasugi.guard_low"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low_walk1",
+      "height": 229,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.guard_low_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_low_walk2",
+      "height": 229,
+      "width": 100,
+      "x": 3,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.guard_low_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_mid_walk1",
+      "height": 240,
+      "width": 100,
+      "x": 7,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.guard_mid_walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "guard_mid_walk2",
+      "height": 234,
+      "width": 100,
+      "x": 10,
+      "y": 8,
+      "role": "player",
+      "key": "takasugi.guard_mid_walk2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "high_attack",
+      "height": 210,
+      "width": 100,
+      "x": 31,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.high_attack"
+    },
+    {
+      "character": "takasugi",
+      "pose": "high_windup",
+      "height": 234,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.high_windup"
+    },
+    {
+      "character": "takasugi",
+      "pose": "hit",
+      "height": 203,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.hit"
+    },
+    {
+      "character": "takasugi",
+      "pose": "jumpcut",
+      "height": 216,
+      "width": 100,
+      "x": 24,
+      "y": -28,
+      "role": "player",
+      "key": "takasugi.jumpcut"
+    },
+    {
+      "character": "takasugi",
+      "pose": "launch",
+      "height": 210,
+      "width": 100,
+      "x": -21,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.launch"
+    },
+    {
+      "character": "takasugi",
+      "pose": "low_slash",
+      "height": 167,
+      "width": 100,
+      "x": 0,
+      "y": 4,
+      "role": "player",
+      "key": "takasugi.low_slash"
+    },
+    {
+      "character": "takasugi",
+      "pose": "mid_guard",
+      "height": 223,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.mid_guard"
+    },
+    {
+      "character": "takasugi",
+      "pose": "pistol",
+      "height": 214,
+      "width": 100,
+      "x": 23,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.pistol"
+    },
+    {
+      "character": "takasugi",
+      "pose": "run1",
+      "height": 207,
+      "width": 100,
+      "x": -27,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.run1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "run2",
+      "height": 197,
+      "width": 100,
+      "x": -34,
+      "y": 9,
+      "role": "player",
+      "key": "takasugi.run2"
+    },
+    {
+      "character": "takasugi",
+      "pose": "struggle",
+      "height": 106,
+      "width": 100,
+      "x": 0,
+      "y": 20,
+      "role": "player",
+      "key": "takasugi.struggle"
+    },
+    {
+      "character": "takasugi",
+      "pose": "walk1",
+      "height": 219,
+      "width": 100,
+      "x": 4,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.walk1"
+    },
+    {
+      "character": "takasugi",
+      "pose": "walk2",
+      "height": 222,
+      "width": 100,
+      "x": 0,
+      "y": 0,
+      "role": "player",
+      "key": "takasugi.walk2"
+    }
+  ]
+}

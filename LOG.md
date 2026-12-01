@@ -65,6 +65,6 @@
 - GitHub main: index.htmlと対戦BGMをcommit 604be7c5a7066ba3d9c9e85b6f80de1ebfbfb52aで反映。
 
 ## Ver.0.0.147 — マップ画面から人物選択へ戻る
-- マップ画面でコントローラーの×、またはEscapeを押すと人物選択画面へ戻るよう変更。人物選択画面の×／Escapeはタイトルへ戻る既存動作を維持。
+- マップ画面でコントローラーの×、またはEscapeを押すと人物選択画面へ戻るよう変更。マップ上の操作案内も「×：人物選択へ戻る」に統一。人物選択画面の×／Escapeはタイトルへ戻る既存動作を維持。
 - Driveの05_プログラムへindex.htmlとLOG.mdを先行保存してからGitHub mainへ反映する。ZIPは作成しない。
 - GitHub main: index.html commit fdd6607821cbd982aef21b6ec6127322c7290256。

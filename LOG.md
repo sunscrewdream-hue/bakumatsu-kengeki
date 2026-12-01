@@ -55,3 +55,10 @@
 - × now returns directly to title from both screens; on-screen prompts match.
 - Drive first: changed index.html and LOG.md stored under 05_プログラム before GitHub; no ZIP generated.
 - GitHub: index.html updated on main in commit b17083c4c85be4dc6fa17b1abed072538d457727.
+
+
+## Ver.0.0.146 — BGM切替の復旧
+- 原因：Ver.0.0.137で、Driveの素材フォルダに存在していた対戦BGM `bgm_final_stance_game.mp3` を「素材なし」と誤判定し、対戦開始時の参照をタイトル曲へ置換していた。さらにタイトル曲と同じパスを指定しても音源を切り替えないため、対戦中もタイトル曲が流れていた。
+- Driveの正規素材 `04_素材/bgm/bgm_final_stance_game.mp3` をゲーム用に復元し、タイトル・対戦・勝利・敗北を個別の定数で管理。試合開始、勝敗確定、タイトル復帰、再戦、タブ復帰の経路を整理して一貫して切り替える。
+- 曲の変更時は再生位置を先頭に戻し、音量・ミュート設定は維持する。不要な重複切替も除去。
+- Driveの05_プログラム「Ver.0.0.146 BGM切替復旧」にindex.html、LOG.md、対戦BGMを保存してからGitHub mainへ反映。

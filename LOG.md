@@ -8,4 +8,5 @@
 - Takasugi Shinsaku: repaired severe horizontal image spill across the high_attack frame; this asset is what the game resolves for the reported high_attack2 phase because there is no separate high_attack2 file.
 - Updated sprite frame metrics, per-character manifests, cache keys, calibration JSON, and quality audit.
 - Checks: inline JavaScript syntax, alpha transparency and frame decode checks, connected-component audit of reported frames, and visual contact-sheet review.
-- Drive first: complete correction package and individual materials saved under Drive “Ver.0.0.138 スプライト修正・校正”. GitHub reflection is pending.
+- Drive first: correction package, app files, calibration/audit data, manifests, and sprite assets saved under Drive “Ver.0.0.138 スプライト修正・校正”.
+- GitHub: main updated in commit 16c4fe5d91f425846bcac9051eabf09da7137eea; GitHub Pages confirmed serving 幕末剣戟 0.0.138 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=138&fresh=20261201-r138.

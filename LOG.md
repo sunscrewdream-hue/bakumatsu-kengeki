@@ -24,3 +24,8 @@
 - Checks: all six location config entries use the fight stage asset; opening presentation retains its per-location image; inline JavaScript syntax checked; deployed asset smoke check planned.
 - Drive first: complete 336-file app/assets package and release files saved under Drive “Ver.0.0.140 戦闘背景修正”.
 - GitHub: main updated in commit 7162014500eb52a6b2f4170b4f886e810f8423cd; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=140&fresh=check-after-deploy. In the Nagasaki flow, the harbor illustration appeared for the location intro and the regular street stage appeared after the intro.
+
+## Ver.0.0.141 — 2026-12-01
+- Cleaned detached image fragments outside the two title mode-button images (討伐 / 対戦), including stray pixels below the frame. Updated PNG and WebP variants and cache keys.
+- Checks: button asset alpha/edge review and game script syntax validation; browser click-state visual verification pending.
+- Drive first; GitHub and Pages reflection pending.

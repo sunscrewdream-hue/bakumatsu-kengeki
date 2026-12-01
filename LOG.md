@@ -10,3 +10,10 @@
 - Checks: inline JavaScript syntax, alpha transparency and frame decode checks, connected-component audit of reported frames, and visual contact-sheet review.
 - Drive first: correction package, app files, calibration/audit data, manifests, and sprite assets saved under Drive “Ver.0.0.138 スプライト修正・校正”.
 - GitHub: main updated in commit 16c4fe5d91f425846bcac9051eabf09da7137eea; GitHub Pages confirmed serving 幕末剣戟 0.0.138 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=138&fresh=20261201-r138.
+
+## Ver.0.0.139 — 2026-12-01
+- Map selection now uses the project's Map.jpeg Japan map instead of the fighting-stage street background; the six location markers align with the printed regions. Optimized 1600x900 WebP asset.
+- Fixed sprite-calibrator storage: old browser storage copied whole character baseline tables and overwrote newer built-in values. It now retains only explicitly saved character.pose overrides and merges them onto current 171-pose defaults.
+- Removed historical-stature and global base-height normalization from calibrated sprites. The tool's per-pose pixel heights now drive game rendering directly; uncalibrated frames use the 210px Ryoma baseline.
+- Checks: game/tool 171-pose values retained; storage merge logic checked; browser console was clear on both pages before changes.
+- Drive first; GitHub and Pages reflection pending.

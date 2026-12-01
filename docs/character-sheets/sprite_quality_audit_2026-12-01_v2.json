@@ -1,5 +1,5 @@
 {
-  "version": "0.0.138",
+  "version": "0.0.139",
   "date": "2026-12-01",
   "calibration_presets": 171,
   "repairs": {
@@ -49,9 +49,13 @@
   },
   "checks": [
     "inline JavaScript syntax",
-    "transparent RGBA sprite frame decoding",
-    "detached-component audit",
-    "visual contact sheet review"
+    "171-pose values retained unchanged",
+    "legacy localStorage migration preserves dot-key pose overrides and drops stale character baselines",
+    "Map.jpeg converted to optimized 1600x900 WebP",
+    "browser runtime console error review"
   ],
-  "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults."
+  "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults.",
+  "map_selection_background": "replaced stage street background with optimized Map.jpeg artwork; pins placed over matching regions",
+  "calibration_storage": "legacy whole-character baseline copies are ignored; individual saved pose overrides are retained and merged into current 171-pose defaults",
+  "character_scale": "removed historical stature/global normalization; game uses calibrated per-pose heights directly, with 210px Ryoma baseline for uncalibrated frames"
 }

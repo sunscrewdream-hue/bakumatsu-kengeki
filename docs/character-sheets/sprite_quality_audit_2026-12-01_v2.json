@@ -52,7 +52,8 @@
     "171-pose values retained unchanged",
     "legacy localStorage migration preserves dot-key pose overrides and drops stale character baselines",
     "Map.jpeg converted to optimized 1600x900 WebP",
-    "browser runtime console error review"
+    "browser runtime console error review",
+    "deployed asset smoke check: all 60 referenced public asset URLs returned HTTP 200"
   ],
   "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults.",
   "map_selection_background": "replaced stage street background with optimized Map.jpeg artwork; pins placed over matching regions",

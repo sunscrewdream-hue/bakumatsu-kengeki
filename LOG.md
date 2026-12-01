@@ -15,5 +15,6 @@
 - Map selection now uses the project's Map.jpeg Japan map instead of the fighting-stage street background; the six location markers align with the printed regions. Optimized 1600x900 WebP asset.
 - Fixed sprite-calibrator storage: old browser storage copied whole character baseline tables and overwrote newer built-in values. It now retains only explicitly saved character.pose overrides and merges them onto current 171-pose defaults.
 - Removed historical-stature and global base-height normalization from calibrated sprites. The tool's per-pose pixel heights now drive game rendering directly; uncalibrated frames use the 210px Ryoma baseline.
-- Checks: game/tool 171-pose values retained; storage merge logic checked; browser console was clear on both pages before changes.
-- Drive first; GitHub and Pages reflection pending.
+- Checks: game/tool built-ins each retain 171 poses matching the calibration attachment; stale baseline storage no longer overrides pose values; inline JavaScript passes syntax validation; all 60 public asset references return HTTP 200; live map screen visibly loads the Japan map.
+- Drive first: complete 336-file app/assets package and updated individual files saved under Drive “Ver.0.0.139 Map背景・サイズ校正修正”.
+- GitHub: main updated in commit 8a9fd508995f6aaa9fefccdc266412bf1b9d98db; Pages confirmed serving 幕末剣戟 0.0.139 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=139&fresh=verify2.

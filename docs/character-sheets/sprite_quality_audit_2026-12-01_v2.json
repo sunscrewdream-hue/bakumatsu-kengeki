@@ -1,5 +1,5 @@
 {
-  "version": "0.0.139",
+  "version": "0.0.140",
   "date": "2026-12-01",
   "calibration_presets": 171,
   "repairs": {
@@ -53,10 +53,12 @@
     "legacy localStorage migration preserves dot-key pose overrides and drops stale character baselines",
     "Map.jpeg converted to optimized 1600x900 WebP",
     "browser runtime console error review",
-    "deployed asset smoke check: all 60 referenced public asset URLs returned HTTP 200"
+    "deployed asset smoke check: all 60 referenced public asset URLs returned HTTP 200",
+    "fight background assignment checked against stageIntro and startFight transitions"
   ],
   "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults.",
   "map_selection_background": "replaced stage street background with optimized Map.jpeg artwork; pins placed over matching regions",
   "calibration_storage": "legacy whole-character baseline copies are ignored; individual saved pose overrides are retained and merged into current 171-pose defaults",
-  "character_scale": "removed historical stature/global normalization; game uses calibrated per-pose heights directly, with 210px Ryoma baseline for uncalibrated frames"
+  "character_scale": "removed historical stature/global normalization; game uses calibrated per-pose heights directly, with 210px Ryoma baseline for uncalibrated frames",
+  "fight_background": "all six location configs now use assets/background/street.webp; location-specific start-*.webp remains reserved for the opening scene"
 }

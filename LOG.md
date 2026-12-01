@@ -18,3 +18,8 @@
 - Checks: game/tool built-ins each retain 171 poses matching the calibration attachment; stale baseline storage no longer overrides pose values; inline JavaScript passes syntax validation; all 60 public asset references return HTTP 200; live map screen visibly loads the Japan map.
 - Drive first: complete 336-file app/assets package and updated individual files saved under Drive “Ver.0.0.139 Map背景・サイズ校正修正”.
 - GitHub: main updated in commit 8a9fd508995f6aaa9fefccdc266412bf1b9d98db; Pages confirmed serving 幕末剣戟 0.0.139 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=139&fresh=verify2.
+
+## Ver.0.0.140 — 2026-12-01
+- Fixed battle-stage backdrop assignment: every location now uses the dedicated street fight stage, while its location-specific `start-*.webp` is used only by the 4-second location intro.
+- Checks: all six location config entries use the fight stage asset; opening presentation retains its per-location image; inline JavaScript syntax checked; deployed asset smoke check planned.
+- Drive first; GitHub and Pages reflection pending.

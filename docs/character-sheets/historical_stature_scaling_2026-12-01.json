@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "reference": {
+    "character": "坂本龍馬",
+    "cm": 173,
+    "ratio": 1.0,
+    "note": "ユーザー指定の基準。高知県立坂本龍馬記念館 FAQ は173〜179cmの諸説を紹介。"
+  },
+  "policy": "既存のキャラクター内ポーズ調整値を保ち、身長比を全ポーズへ一律に乗算。中段構えの手動高さが未登録ポーズの基準。史料が弱い人物は暫定値として明記。",
+  "characters": [
+    {
+      "id": "ryoma",
+      "name": "坂本龍馬",
+      "cm": 173,
+      "ratio": 1.0,
+      "confidence": "基準（ユーザー指定）",
+      "basis": "高知県立坂本龍馬記念館 FAQ は173〜179cmの複数説。今回は173cmを採用。",
+      "source": "https://ryoma-kinenkan.jp/feat/faq/"
+    },
+    {
+      "id": "kondo",
+      "name": "近藤勇",
+      "cm": 164,
+      "ratio": 0.9479768786127167,
+      "confidence": "比較的高い",
+      "basis": "全日本剣道連盟の記事が5尺4寸ほど、約164cmと紹介。",
+      "source": "https://www.kendo.or.jp/knowledge/books/zaisonkenjutsu_03/"
+    },
+    {
+      "id": "hijikata",
+      "name": "土方歳三",
+      "cm": 167,
+      "ratio": 0.9653179190751445,
+      "confidence": "中（伝承値）",
+      "basis": "土方歳三資料館の日記が五尺五寸余り、約167cmと紹介。実測一次記録は未確認。",
+      "source": "https://ameblo.jp/hogyoku/entry-10022381635.html"
+    },
+    {
+      "id": "okita",
+      "name": "沖田総司",
+      "cm": 170,
+      "ratio": 0.9826589595375722,
+      "confidence": "低（推定幅の中間）",
+      "basis": "身長の直接史料が乏しく、一般向け資料の推定幅167〜172cmの中間を採用。",
+      "source": "https://shinsengumi.info/%E6%B2%96%E7%94%B0%E7%B7%8F%E5%8F%B8%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%83%85%E5%A0%B1/%E6%B2%96%E7%94%B0%E7%B7%8F%E5%8F%B8%E3%80%80%E5%85%A5%E9%9A%8A%E5%89%8D%E3%81%AE%E7%B5%8C%E6%AD%B4/"
+    },
+    {
+      "id": "takasugi",
+      "name": "高杉晋作",
+      "cm": 165,
+      "ratio": 0.953757225433526,
+      "confidence": "低〜中（伝聞推定）",
+      "basis": "伝記が田中光顕の話から164〜167cm程度と推定する値の中間。",
+      "source": "https://samurai-lord.com/takasugi-shinsaku/"
+    },
+    {
+      "id": "katsura",
+      "name": "桂小五郎",
+      "cm": 175,
+      "ratio": 1.0115606936416186,
+      "confidence": "低（一般向け推定）",
+      "basis": "一般向け人物紹介で175cm説が見られる。一次史料による確証は未確認。",
+      "source": "https://www.bakusin.com/eiketu/ken1.html"
+    },
+    {
+      "id": "kirino",
+      "name": "中村半次郎（桐野利秋）",
+      "cm": 170,
+      "ratio": 0.9826589595375722,
+      "confidence": "低（暫定）",
+      "basis": "信頼できる身長記録を確認できないため、倍率を過度に振らない中立寄りの暫定値。後日根拠が確認できれば差し替える。",
+      "source": "https://www.city.kagoshima.lg.jp/kikakuzaisei/kikaku/seisaku-s/shise/shokai/shishi/documents/2012510162347.pdf"
+    }
+  ]
+}
+

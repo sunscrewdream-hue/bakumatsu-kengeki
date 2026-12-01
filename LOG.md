@@ -39,6 +39,6 @@
 ## Ver.0.0.143 — 2026-12-02
 - Restored the intended 1.055x hover/selected enlargement and gold glow on the title mode cards.
 - Fixed the unintended brown rectangle during press: the global pressed-button background now excludes mode cards; mode-card pressed state keeps its transparent backing so the wood image remains visible.
-- Checks: 1P/2P share the same restored highlight; public press-state check pending.
+- Checks: on public Pages, both 1P and 2P were inspected while :active; background-color remained transparent, each wood background image stayed loaded, and transform remained matrix(1.055), preserving the intended enlargement/glow without the brown overlay. Both enter the correct fighter-selection screen.
 - Drive first: complete package and app files saved under “Ver.0.0.143 押下時の背景上書き修正” before GitHub.
-- GitHub: index.html updated on main in commit 2f8563997dd6a1ca45797ac12c7245980c379e48; Pages verification pending.
+- GitHub: index.html updated on main in commit 2f8563997dd6a1ca45797ac12c7245980c379e48; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=143&fresh=20261202-pressfix.

@@ -28,4 +28,10 @@
 ## Ver.0.0.141 — 2026-12-01
 - Cleaned detached image fragments outside the two title mode-button images (討伐 / 対戦), including stray pixels below the frame. Updated PNG and WebP variants and cache keys.
 - Checks: button asset alpha/edge review and game script syntax validation; browser click-state visual verification pending.
-- Drive first; GitHub and Pages reflection pending.
+- Drive first: the complete Ver.0.0.141 package was saved under the project folder; main was then updated in the following button-scale correction commit.
+
+## Ver.0.0.142 — 2026-12-02
+- Fixed title mode-button selection: removed the 1.055x transform from hover/selected states; gold glow and brightness feedback remain without enlarging the button artwork.
+- Checks: both 1P/2P button CSS selectors no longer scale the image; public-page interaction check pending.
+- Drive first: complete 336-entry package saved to “Ver.0.0.142 選択ボタン拡大修正” before the GitHub update.
+- GitHub: index.html updated on main in commit 08c609cd89af16d9e9bec24ea2001cf144529fc4; Pages verification pending.

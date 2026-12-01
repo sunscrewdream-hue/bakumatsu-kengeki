@@ -49,3 +49,9 @@
 - Checks: reviewed menu gamepad flow and labels; public interaction verification not requested.
 - Drive first: complete package and app files saved under “Ver.0.0.144 十字キー・○×操作案内” before GitHub.
 - GitHub: index.html updated on main in commit f0fdf0bf29b8698a83b61327ac7df9185080d252.
+
+## Ver.0.0.145 — 2026-12-02
+- Removed the explicit title-return buttons from fighter select and map.
+- × now returns directly to title from both screens; on-screen prompts match.
+- Drive first: changed index.html and LOG.md stored under 05_プログラム before GitHub; no ZIP generated.
+- GitHub: index.html updated on main in commit b17083c4c85be4dc6fa17b1abed072538d457727.

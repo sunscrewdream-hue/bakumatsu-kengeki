@@ -1,0 +1,57 @@
+{
+  "version": "0.0.138",
+  "date": "2026-12-01",
+  "calibration_presets": 171,
+  "repairs": {
+    "takasugi": {
+      "repaired": [
+        "high_attack (used for phase high_attack2 because no separate high_attack2 frame is shipped)"
+      ]
+    },
+    "katsura": {
+      "removed_stray": [
+        "hit"
+      ],
+      "checked_no_spill": [
+        "clash_push"
+      ]
+    },
+    "okita": {
+      "removed_stray": [
+        "clash_vertical",
+        "launch"
+      ],
+      "repaired_cropped": [
+        "clash_push",
+        "struggle"
+      ]
+    },
+    "kirino": {
+      "removed_stray": [
+        "high_recover",
+        "mid_windup",
+        "jumpcut2",
+        "launch",
+        "getup1"
+      ],
+      "redrawn_or_restored": [
+        "high_attack2",
+        "mid_thrust2",
+        "low_slash",
+        "down",
+        "high_recover",
+        "mid_windup",
+        "jumpcut2",
+        "launch",
+        "getup1"
+      ]
+    }
+  },
+  "checks": [
+    "inline JavaScript syntax",
+    "transparent RGBA sprite frame decoding",
+    "detached-component audit",
+    "visual contact sheet review"
+  ],
+  "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults."
+}

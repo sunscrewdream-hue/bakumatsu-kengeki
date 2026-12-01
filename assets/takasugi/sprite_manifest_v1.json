@@ -411,5 +411,23 @@
       ],
       "bytes": 33670
     }
-  ]
+  ],
+  "sprites": [
+    {
+      "key": "high_attack",
+      "file": "high_attack.webp",
+      "png": "high_attack.png",
+      "visible_px": [
+        579,
+        504
+      ],
+      "origin": [
+        289.5,
+        504
+      ],
+      "bytes": 53630,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
+    }
+  ],
+  "sprite_count": 1
 }

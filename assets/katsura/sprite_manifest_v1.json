@@ -1,0 +1,25 @@
+{
+  "character": "桂小五郎",
+  "anchor": "original 3072x1680 frame; trim alpha for visible content",
+  "sprites": [
+    {
+      "key": "hit",
+      "file": "hit.webp",
+      "canvas_px": [
+        3072,
+        1680
+      ],
+      "review_note": "2026-12-01: hit stray disconnected fragments removed; clash-push checked for full silhouette and no spill."
+    },
+    {
+      "key": "clash_push",
+      "file": "clash_push.webp",
+      "canvas_px": [
+        3072,
+        1680
+      ],
+      "review_note": "2026-12-01: hit stray disconnected fragments removed; clash-push checked for full silhouette and no spill."
+    }
+  ],
+  "sprite_count": 2
+}

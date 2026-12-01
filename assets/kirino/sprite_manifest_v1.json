@@ -192,11 +192,19 @@
       "target_visible_height_px": 504,
       "scale_factor": 1.289,
       "runtime_canvas_px": [
-        507,
+        480,
         504
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "mid_windup.png"
+      "png": "mid_windup.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        480,
+        504
+      ],
+      "bytes": 46024,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
     },
     {
       "key": "high_attack2",
@@ -216,11 +224,19 @@
       "target_visible_height_px": 504,
       "scale_factor": 1.289,
       "runtime_canvas_px": [
-        504,
+        505,
         504
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "high_attack2.png"
+      "png": "high_attack2.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        505,
+        504
+      ],
+      "bytes": 43924,
+      "review_note": "2026-12-01: detached neighboring sprite fragments removed or cropped pose redrawn to restore complete silhouette."
     },
     {
       "key": "high_recover",
@@ -240,11 +256,19 @@
       "target_visible_height_px": 504,
       "scale_factor": 1.289,
       "runtime_canvas_px": [
-        503,
+        586,
         504
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "high_recover.png"
+      "png": "high_recover.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        586,
+        504
+      ],
+      "bytes": 49652,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
     },
     {
       "key": "mid_thrust2",
@@ -264,11 +288,19 @@
       "target_visible_height_px": 504,
       "scale_factor": 1.36216,
       "runtime_canvas_px": [
-        561,
+        566,
         504
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "mid_thrust2.png"
+      "png": "mid_thrust2.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        566,
+        504
+      ],
+      "bytes": 49508,
+      "review_note": "2026-12-01: detached neighboring sprite fragments removed or cropped pose redrawn to restore complete silhouette."
     },
     {
       "key": "jumpcut2",
@@ -288,11 +320,19 @@
       "target_visible_height_px": 504,
       "scale_factor": 1.62581,
       "runtime_canvas_px": [
-        639,
+        563,
         504
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "jumpcut2.png"
+      "png": "jumpcut2.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        563,
+        504
+      ],
+      "bytes": 59188,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
     },
     {
       "key": "jump_land",
@@ -336,11 +376,19 @@
       "target_visible_height_px": 390,
       "scale_factor": 1.33562,
       "runtime_canvas_px": [
-        467,
+        445,
         390
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "getup1.png"
+      "png": "getup1.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        445,
+        390
+      ],
+      "bytes": 52466,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
     },
     {
       "key": "getup2",
@@ -456,11 +504,19 @@
       "target_visible_height_px": 430,
       "scale_factor": 1.45763,
       "runtime_canvas_px": [
-        561,
+        565,
         430
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "low_slash.png"
+      "png": "low_slash.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        565,
+        430
+      ],
+      "bytes": 46096,
+      "review_note": "2026-12-01: detached neighboring sprite fragments removed or cropped pose redrawn to restore complete silhouette."
     },
     {
       "key": "jumpcut",
@@ -552,11 +608,19 @@
       "target_visible_height_px": 470,
       "scale_factor": 1.22078,
       "runtime_canvas_px": [
-        470,
+        615,
         470
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "launch.png"
+      "png": "launch.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        615,
+        470
+      ],
+      "bytes": 60752,
+      "review_note": "2026-12-01: corrected detached spill and restored complete silhouette/weapon."
     },
     {
       "key": "down",
@@ -576,11 +640,19 @@
       "target_visible_height_px": 172,
       "scale_factor": 1.28358,
       "runtime_canvas_px": [
-        528,
+        573,
         172
       ],
       "anchor": "horizontal center; bottom baseline",
-      "png": "down.png"
+      "png": "down.png",
+      "visible_bbox_px": [
+        0,
+        0,
+        573,
+        172
+      ],
+      "bytes": 29872,
+      "review_note": "2026-12-01: detached neighboring sprite fragments removed or cropped pose redrawn to restore complete silhouette."
     },
     {
       "key": "struggle",

@@ -8,15 +8,16 @@
       "key": "clash_push",
       "file": "clash_push.webp",
       "origin": [
-        277.5,
+        288.0,
         504
       ],
       "visible_px": [
-        555,
+        576,
         504
       ],
       "logical_scale": "RYOMA_HEIGHT / 504",
-      "bytes": 63784
+      "bytes": 58818,
+      "review_note": "2026-12-01: removed detached spill; corrected full pose where clipped."
     },
     {
       "key": "clash_vertical",
@@ -30,7 +31,8 @@
         504
       ],
       "logical_scale": "RYOMA_HEIGHT / 504",
-      "bytes": 58326
+      "bytes": 53338,
+      "review_note": "2026-12-01: removed detached spill; corrected full pose where clipped."
     },
     {
       "key": "down",
@@ -240,7 +242,8 @@
         346
       ],
       "logical_scale": "RYOMA_HEIGHT / 504",
-      "bytes": 48502
+      "bytes": 45900,
+      "review_note": "2026-12-01: removed detached spill; corrected full pose where clipped."
     },
     {
       "key": "low_slash",
@@ -330,15 +333,16 @@
       "key": "struggle",
       "file": "struggle.webp",
       "origin": [
-        168.0,
+        235.5,
         277
       ],
       "visible_px": [
-        336,
+        471,
         277
       ],
       "logical_scale": "RYOMA_HEIGHT / 504",
-      "bytes": 32020
+      "bytes": 37042,
+      "review_note": "2026-12-01: removed detached spill; corrected full pose where clipped."
     },
     {
       "key": "walk1",

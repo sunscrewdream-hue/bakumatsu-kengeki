@@ -54,7 +54,8 @@
     "Map.jpeg converted to optimized 1600x900 WebP",
     "browser runtime console error review",
     "deployed asset smoke check: all 60 referenced public asset URLs returned HTTP 200",
-    "fight background assignment checked against stageIntro and startFight transitions"
+    "fight background assignment checked against stageIntro and startFight transitions",
+    "public Nagasaki flow visually verified: harbor intro transitions to regular street fight background"
   ],
   "note": "171 attached pose calibrations are authoritative and bundled into game and calibrator defaults.",
   "map_selection_background": "replaced stage street background with optimized Map.jpeg artwork; pins placed over matching regions",

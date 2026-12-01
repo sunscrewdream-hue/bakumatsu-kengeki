@@ -62,3 +62,4 @@
 - Driveの正規素材 `04_素材/bgm/bgm_final_stance_game.mp3` をゲーム用に復元し、タイトル・対戦・勝利・敗北を個別の定数で管理。試合開始、勝敗確定、タイトル復帰、再戦、タブ復帰の経路を整理して一貫して切り替える。
 - 曲の変更時は再生位置を先頭に戻し、音量・ミュート設定は維持する。不要な重複切替も除去。
 - Driveの05_プログラム「Ver.0.0.146 BGM切替復旧」にindex.html、LOG.md、対戦BGMを保存してからGitHub mainへ反映。
+- GitHub main: index.htmlと対戦BGMをcommit 604be7c5a7066ba3d9c9e85b6f80de1ebfbfb52aで反映。

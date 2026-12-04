@@ -1,0 +1,112 @@
+name: Publish game from Google Drive
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: 'Approved DEV ZIP file ID'
+        required: true
+        type: string
+      version:
+        description: 'Expected version (e.g. 0.0.189)'
+        required: true
+        type: string
+  push:
+    branches: [main]
+    paths: ['deploy-request.json']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: game-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'google-auth[requests]>=2.30,<3' 'requests>=2.32,<3'
+      - name: Fetch and validate approved ZIP
+        env:
+          DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.DRIVE_SERVICE_ACCOUNT_JSON }}
+          INPUT_FILE_ID: ${{ inputs.file_id }}
+          INPUT_VERSION: ${{ inputs.version }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python - <<'PY'
+          import os, json, re, pathlib, zipfile, stat, shutil
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import AuthorizedSession
+          if os.environ['EVENT_NAME'] == 'workflow_dispatch':
+              file_id, version = os.environ['INPUT_FILE_ID'], os.environ['INPUT_VERSION']
+          else:
+              req = json.loads(pathlib.Path('deploy-request.json').read_text())
+              file_id, version = req['file_id'], req['version']
+          assert re.fullmatch(r'[A-Za-z0-9_-]{10,150}', file_id), 'Invalid Drive ID'
+          assert re.fullmatch(r'0\.0\.\d+', version), 'Invalid version'
+          raw = os.environ.get('DRIVE_SERVICE_ACCOUNT_JSON')
+          if not raw:
+              raise SystemExit('Set repository secret DRIVE_SERVICE_ACCOUNT_JSON first')
+          creds = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=['https://www.googleapis.com/auth/drive.readonly'])
+          session = AuthorizedSession(creds)
+          url = 'https://www.googleapis.com/drive/v3/files/' + file_id
+          meta = session.get(url, params={'fields':'name,size,md5Checksum'}, timeout=60)
+          meta.raise_for_status()
+          info = meta.json()
+          assert info['name'] == 'DEV_v' + version + '.zip', 'Unexpected source filename'
+          assert 0 < int(info['size']) <= 500_000_000, 'Unexpected ZIP size'
+          import hashlib
+          h = hashlib.md5()
+          n = 0
+          with session.get(url, params={'alt':'media'}, stream=True, timeout=(30,180)) as response:
+              response.raise_for_status()
+              with open('release.zip','wb') as output:
+                  for chunk in response.iter_content(1024*1024):
+                      n += len(chunk)
+                      assert n <= 500_000_000
+                      h.update(chunk)
+                      output.write(chunk)
+          assert n == int(info['size'])
+          assert h.hexdigest() == info['md5Checksum'], 'Checksum mismatch'
+          output = pathlib.Path('site')
+          output.mkdir()
+          with zipfile.ZipFile('release.zip') as z:
+              members = [m for m in z.infolist() if m.filename.startswith('dist/') and not m.is_dir()]
+              assert sum(m.file_size for m in members) < 1_000_000_000
+              seen = set()
+              for m in members:
+                  name = pathlib.PurePosixPath(m.filename)
+                  assert '..' not in name.parts and '\\' not in m.filename and not stat.S_ISLNK(m.external_attr >> 16)
+                  rel = pathlib.PurePosixPath(*name.parts[1:])
+                  if rel.as_posix() != 'index.html' and rel.parts[0] != 'assets':
+                      continue
+                  assert rel.suffix.lower() in {'.html','.webp','.png','.jpg','.jpeg','.gif','.svg','.mp3','.wav','.ogg','.m4a','.mp4','.webm','.woff','.woff2','.ttf','.otf','.json','.css','.js','.ico','.avif'}, 'Unexpected public file'
+                  assert rel.as_posix() not in seen, 'Duplicate path'
+                  seen.add(rel.as_posix())
+                  dst = output.joinpath(*rel.parts)
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(m) as src, dst.open('wb') as out:
+                      shutil.copyfileobj(src,out)
+          index = (output/'index.html').read_text(encoding='utf-8')
+          assert version in index, 'Version mismatch'
+          assert len(list((output/'assets').rglob('*'))) > 100, 'Assets missing'
+          (output/'.nojekyll').touch()
+          print('Validated game version', version, 'with', len(seen), 'files')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy verified build
+        id: deployment
+        uses: actions/deploy-pages@v4

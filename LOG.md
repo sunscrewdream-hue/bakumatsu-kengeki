@@ -1,88 +1,320 @@
-# LOG
+# 幕末剣術録 DEV — Ver.0.0.154（龍馬走行修正）
 
-## Ver.0.0.138 — 2026-12-01
-- Import the latest user-provided 171-pose calibration set into the game and sprite-calibrator built-in defaults. New storage namespace prevents older browser presets from overriding this attachment.
-- Okita Soji: removed detached fragments from clash_vertical and launch; redrew clash_push and struggle within their established frame heights.
-- Nakamura Hanjiro (Kirino Toshiaki): removed detached fragments from high_recover, mid_windup, jumpcut2, launch, getup1; redrew/repaired high_attack2, mid_thrust2, low_slash, down and the listed cropped action frames, preserving transparent backgrounds and established target frame heights.
-- Katsura Kogoro: removed two stray disconnected fragments from hit; reviewed clash_push for crop/spill.
-- Takasugi Shinsaku: repaired severe horizontal image spill across the high_attack frame; this asset is what the game resolves for the reported high_attack2 phase because there is no separate high_attack2 file.
-- Updated sprite frame metrics, per-character manifests, cache keys, calibration JSON, and quality audit.
-- Checks: inline JavaScript syntax, alpha transparency and frame decode checks, connected-component audit of reported frames, and visual contact-sheet review.
-- Drive first: correction package, app files, calibration/audit data, manifests, and sprite assets saved under Drive “Ver.0.0.138 スプライト修正・校正”.
-- GitHub: main updated in commit 16c4fe5d91f425846bcac9051eabf09da7137eea; GitHub Pages confirmed serving 幕末剣戟 0.0.138 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=138&fresh=20261201-r138.
+2026-12-03 JST
 
-## Ver.0.0.139 — 2026-12-01
-- Map selection now uses the project's Map.jpeg Japan map instead of the fighting-stage street background; the six location markers align with the printed regions. Optimized 1600x900 WebP asset.
-- Fixed sprite-calibrator storage: old browser storage copied whole character baseline tables and overwrote newer built-in values. It now retains only explicitly saved character.pose overrides and merges them onto current 171-pose defaults.
-- Removed historical-stature and global base-height normalization from calibrated sprites. The tool's per-pose pixel heights now drive game rendering directly; uncalibrated frames use the 210px Ryoma baseline.
-- Checks: game/tool built-ins each retain 171 poses matching the calibration attachment; stale baseline storage no longer overrides pose values; inline JavaScript passes syntax validation; all 60 public asset references return HTTP 200; live map screen visibly loads the Japan map.
-- Drive first: complete 336-file app/assets package and updated individual files saved under Drive “Ver.0.0.139 Map背景・サイズ校正修正”.
-- GitHub: main updated in commit 8a9fd508995f6aaa9fefccdc266412bf1b9d98db; Pages confirmed serving 幕末剣戟 0.0.139 at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=139&fresh=verify2.
+- Googleドライブ「剣術格闘ゲーム」の開発LOGと Ver.0.0.153 の index.html を確認。公開済みの 0.0.153 とバイト一致。
+- 公開履歴 dc6595d・aeaa766 の index.html 差分を適用。読み込み完了判定の競合を解消し、補助画像が対戦開始を止めないようにした。読み込み失敗時は対象ファイルを表示する。
+- 破損していた assets/ryoma_run_2.webp を、Googleドライブ採用済みの同名素材（ID 1tINmnLIwq2Ds1uA5WZouOEv0IH5IEYWZ）で置換。キャッシュ更新用に当該URLのみバージョン指定を更新。
+- 既存の画面、操作、キャラクター、音声を使用。実行用のベース素材群は公開履歴 aeaa766 を読み取りで取得。GitHubへの更新は行わない。
+- このZIPは実行用正本。展開先の index.html がゲーム入口。sprite-calibrator.html は既存の調整ツール。
 
-## Ver.0.0.140 — 2026-12-01
-- Fixed battle-stage backdrop assignment: every location now uses the dedicated street fight stage, while its location-specific `start-*.webp` is used only by the 4-second location intro.
-- Checks: all six location config entries use the fight stage asset; opening presentation retains its per-location image; inline JavaScript syntax checked; deployed asset smoke check planned.
-- Drive first: complete 336-file app/assets package and release files saved under Drive “Ver.0.0.140 戦闘背景修正”.
-- GitHub: main updated in commit 7162014500eb52a6b2f4170b4f886e810f8423cd; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=140&fresh=check-after-deploy. In the Nagasaki flow, the harbor illustration appeared for the location intro and the regular street stage appeared after the intro.
+## 中村半次郎の全体倍率調整
 
-## Ver.0.0.141 — 2026-12-01
-- Cleaned detached image fragments outside the two title mode-button images (討伐 / 対戦), including stray pixels below the frame. Updated PNG and WebP variants and cache keys.
-- Checks: button asset alpha/edge review and game script syntax validation; browser click-state visual verification pending.
-- Drive first: the complete Ver.0.0.141 package was saved under the project folder; main was then updated in the following button-scale correction commit.
+- 身長比による自動計算と半次郎の旧ポーズ別補正表を廃止。従来の100%表示と同じ固定の画像座標→画面座標換算で、全34コマの共通縮尺と足元アンカーを維持。
+- 対戦画面下の調整パネルで、半次郎の全体サイズのみ50〜150%の範囲で設定可能。ブラウザ内に保存し、100%へ戻せる。
+- 描画倍率の変更は攻撃判定や移動速度に影響しない。
 
-## Ver.0.0.142 — 2026-12-02
-- Fixed title mode-button selection: removed the 1.055x transform from hover/selected states; gold glow and brightness feedback remain without enlarging the button artwork.
-- Checks: both 1P/2P selections retain the 84 × 137px button size with computed transform none; public Pages flow verified for both buttons entering the correct player-selection screen.
-- Drive first: complete 336-entry package saved to “Ver.0.0.142 選択ボタン拡大修正” before the GitHub update.
-- GitHub: index.html updated on main in commit 08c609cd89af16d9e9bec24ea2001cf144529fc4; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=142&fresh=20261202-nobuttonscale; both buttons retained their normal size and opened player selection.
+## 龍馬ダウン時の描画停止修正
 
-## Ver.0.0.143 — 2026-12-02
-- Restored the intended 1.055x hover/selected enlargement and gold glow on the title mode cards.
-- Fixed the unintended brown rectangle during press: the global pressed-button background now excludes mode cards; mode-card pressed state keeps its transparent backing so the wood image remains visible.
-- Checks: on public Pages, both 1P and 2P were inspected while :active; background-color remained transparent, each wood background image stayed loaded, and transform remained matrix(1.055), preserving the intended enlargement/glow without the brown overlay. Both enter the correct fighter-selection screen.
-- Drive first: complete package and app files saved under “Ver.0.0.143 押下時の背景上書き修正” before GitHub.
-- GitHub: index.html updated on main in commit 2f8563997dd6a1ca45797ac12c7245980c379e48; Pages verified at https://sunscrewdream-hue.github.io/bakumatsu-kengeki/?v=143&fresh=20261202-pressfix.
+- 実行側の龍馬描画関数で、ダウン用フレーム24の足元座標が未定義の `poseScale` を参照していた。現行の描画倍率に対応する足元座標の計算に修正。
+- Chromeで旧版のエラーを再現。修正版は中村半次郎・土方歳三の対龍馬戦で通常ダウン、残り体力1からのKO、勝利表示、再戦とタイトル復帰を確認。
 
-## Ver.0.0.144 — 2026-12-02
-- Standardized title, fighter-select, and map prompts around the directional pad plus ○ confirm / × back.
-- In the map screen, × returns one level to fighter selection; another × there returns to title. The explicit map title-return button remains available for pointer users.
-- Checks: reviewed menu gamepad flow and labels; public interaction verification not requested.
-- Drive first: complete package and app files saved under “Ver.0.0.144 十字キー・○×操作案内” before GitHub.
-- GitHub: index.html updated on main in commit f0fdf0bf29b8698a83b61327ac7df9185080d252.
+## 全7人の攻撃入力とスプライト割り当て
 
-## Ver.0.0.145 — 2026-12-02
-- Removed the explicit title-return buttons from fighter select and map.
-- × now returns directly to title from both screens; on-screen prompts match.
-- Drive first: changed index.html and LOG.md stored under 05_プログラム before GitHub; no ZIP generated.
-- GitHub: index.html updated on main in commit b17083c4c85be4dc6fa17b1abed072538d457727.
+- 上・中・下段とジャンプ斬りは共通入力処理。中村半次郎の上段は、予備動作→攻撃1→攻撃2→振り終わりの順に修正。中段は引きの後に突き、ジャンプ斬りは攻撃判定の開始に合わせて振り下ろす。
+- 高杉晋作の独自判定は、上段の刀が地面から約347px上にあり通常の相手の当たり枠を外れていた。龍馬と同じ標準の刀判定を使用。
+- 龍馬以外の6人の攻撃ポーズ選択を共通化し、各素材セットが持つ攻撃コマを使用。既存の武器・固有技と近藤・桂の個別の刀座標を維持。
+
+## 勝利ボイス後の再戦メニュー
+
+- ボイス終了イベントまで結果メニューを出さず、先行入力を無視。ボイスなし・再生エラー時は操作へ復帰する。
+- 結果メニュー全体の黒背景を取り除き、下の操作案内／成績行の裏にのみ黒帯を表示。
+- Chromeプレビューで再生中・終了・再生エラーを模擬し、早押し無効、黒帯位置、終了後の再戦を確認。
+
+## 対戦タイマーの数字素材差し替え
+
+- Googleドライブの 04_素材/画像類/GameSprit_UIスライス/digits にある 0〜9 の編集済み透過WebPへ差し替え。
+- 2のみの1.10倍補正を削除。全数字の共通高さ32px・桁間隔29pxを維持。素材URLのキャッシュ識別子を更新。
+
+- 数字の中心間隔を29pxから26pxに調整。中央揃えと表示高32pxを維持。
+
+## 人物選択画面の肖像・名前表示
+
+- Googleドライブ「04_素材」直下の名前付きWebPを7人分採用。人物選択と対戦場所選択の肖像に使用。
+- 選択中の肖像をPC幅で約1.5倍、番号を左上に配置。中央の区切り線を外し、肖像の横に大きな縦書きの名前画像とひらがなの読みを表示。
+- Chromeの800px・390px幅で全7人の読込、配置、切り替え、地図画面への遷移を確認。
+
+## 土方歳三の勝利映像
+
+- 提供動画の4秒以降を800×450・24fps・音声なしのH.264 MP4に変換。6秒、約299KB。前後1秒の黒フェードを映像に適用。
+- 土方が勝った場合にゲーム画面内で再生。従来の結果ボイスを使用し、映像とボイスの終了後に対戦画面へ戻して再戦・タイトルの選択肢をフェード表示。
+- Chromeで実動画の再生、再生中の選択抑止、再戦、龍馬勝利時の従来演出を確認。
+
+## 近藤勇の勝利映像
+
+- 提供動画の4〜9秒（5秒間）を採用。右下の白い菱形を周囲の背景で補修し、前後1秒の黒フェード付き無音H.264 MP4に変換（800×450、24fps、約219KB）。
+- 土方の勝利動画処理を共用し、近藤勝利時にも既存ボイスを流す。動画とボイスの終了後に結果メニューをフェード表示。
+
+## 坂本龍馬の勝利映像と土方映像の補修
+
+- 龍馬の元動画の4〜9秒を採用。右下の白い菱形を補修し、前後1秒の黒フェード付き無音MP4に変換（5秒、約190KB）。
+- 土方の元動画から4秒以降の6秒を同じ補修で再変換（約298KB）。既存の勝利ボイスと結果画面への進行を共用。
+
+- 勝利動画の手前に既存の勝利画像を重ね、動画の前後1秒のフェードに同期。結果メニューの表示条件は従来どおり。
+
+## 桂小五郎の勝利映像
+
+- 全尺8.04秒を使用。右端の白い菱形を背景で補修し、前後1秒の黒フェード付き無音MP4に変換（約353KB）。既存の勝利画像・ボイス・結果メニューを共用。
+
+## 高杉晋作の勝利映像
+
+- 全尺10秒。序盤の黒帯を画面のクロップで除去し、16:9のまま右下の白い菱形を背景で補修。前後1秒の黒フェード付き無音MP4（約961KB）。
+
+## 沖田総司・中村半次郎の勝利映像
+
+- 沖田は右下の白い菱形を背景で補修。半次郎は上下黒帯を除き、縦横比を維持した16:9へ切り出し。
+- どちらも全尺、前後1秒黒フェード付きの無音MP4。勝利画像・既存ボイス・結果メニューを共用。全7人の勝者別動画割り当てを両スロットで確認。
+
+- 龍馬の元動画4.000〜9.000秒を再抽出。冒頭の納刀が見えるよう、龍馬のみ映像の黒フェードインを約0.17秒に短縮。
+
+## 戦闘背景と京都の桜
+
+- 薩摩・長州・長崎・江戸・土佐に各地の背景を割り当て。京都は既存の桜並木。京都の戦闘シーンだけ花びらを描画。
+
+## 土方・沖田・近藤の新規ボイス
+
+- 04_素材/音声にある各7本、計21本をモノラルMP3に変換。攻撃と被弾の小・中・大を技の強度に対応させ、勝利セリフを勝者から選択。
+- 同じ剣士の声が重ならないよう再生中の声を切り替え。3人の攻撃・被弾と1P/2Pの勝利、音声終了後のメニュー解放をコード実行で確認。
+
+## 薩摩の地震と落石
+
+- 薩摩限定。対戦開始後12〜24秒、以後16〜30秒のランダム間隔で地震音と弱い揺れ。落下地点を約1.1秒予告し、爆発音とともに火山岩が落下。
+- 当たると体力34減少・転倒・「重いキック1」・強い揺れ。KO時も短い衝撃演出を出してから既存の決着処理へ進む。
+- ステージ限定、音の順序、回避、衝突、KO、ラウンド初期化をコード実行で確認。
+
+- 地震音を約5秒に調整。地震開始5秒後に爆発、さらに3秒後に剣士の全身ほどの岩が落下するよう変更。岩の表示と当たり判定も拡大。
+
+- 落下地点の発光を削除。岩は命中後も地面を通過し、画面下に抜け切ってから消える。同じ岩による各剣士へのダメージは一度。
+
+## 刀の相殺と鍔迫り合い調整
+
+- 同段の刀の相殺時に接触ポーズを固定し、双方を15フレームかけて反対方向に最大99px（身体幅の約1.5倍）後退。画面端で制限。
+- 鍔迫り合いは地上で身体が重なる距離（62px以内）が5秒続くと発動。3秒間の連打で押し合い、勝者が相手を押し返す。
+
+- 刀の相殺時の後退距離を片側最大99pxから160pxへ拡大。接触ポーズを保持し、18フレームで後退。
+
+## KOスロー演出と刀の反動
+
+- KOで対戦BGMを停止。エコー付き被弾声とともに約1秒かけてスローで倒れ、倒れた姿を約0.65秒見せる。ボイスの余韻まで待ち、勝利BGM・勝利映像へ進行。
+- 刀の相殺は双方最大230px、刀での防御は双方最大170pxの後退に変更。20フレームかけて接触姿勢で跳ね返る。
+- KO時の停止順・スロー・通過条件、相殺／防御後退量をコード実行で確認。
+
+## 起き上がり時の押し出し
+
+- 起き上がりの最後30フレームに、身体の上に重なった相手を横へ弾き飛ばす。着地時に短い転倒、体力ダメージなし。高い位置のジャンプでは発動しない。
+
+## 2026-12-03 DEV 龍馬の新素材復旧と回帰防止
+
+- 原因: drawRyomaSpriteが2定義あり、後方の旧描画が新22コマ描画を上書き。旧定義を除去し、v149採用WebPを通常動作に使用。桂の未使用重複定義も除去し、現在有効な描画を維持。
+- 新龍馬メイン画像の2750×2550寸法とデコードをロード時に検証。欠損や不一致は明示エラー。既存の走行・拳銃・防御歩行・起き上がりなどの補助素材は維持。
+- 旧半次郎個別素材44点はゲーム・調整ツール双方で参照なしを確認しarchiveへ退避。採用34コマアトラスは維持。
+- tools/verify.sh: 全画像デコード、全配信資産のSHA256/寸法台帳、同名トップレベル関数検出、参照切れ、採用素材ハッシュ、7人×33状態×2方向=462描画ケース。龍馬の通常動作は採用画像を実際にdrawImageへ渡すことを検証。
+- Chrome: 全7人の1P/2P対戦準備14件と35描画状態に成功。ゲーム描画例外0。龍馬新素材と対戦画面を目視確認。
+- 負の検査: 修正前コードは重複定義で失敗、重複なしでも旧龍馬描画へ戻すと採用画像検査で失敗することを確認。
+- 今後: AGENTS.mdとWORKFLOW.mdを必須手順とし、Drive正本保存→Sites反映。GitHub更新禁止。未分類素材は台帳へ残し、参照確認前に削除しない。今回は決着処理・音声・ゲームバランスを変更しておらず、全勝利動画の再視聴は未実施。
+
+## 2026-12-04 JST / 龍馬勝利動画の開始位置修正
+
+- 最初の提供元「坂本竜馬.mp4」（10秒、1280×720、24fps）から3.000〜9.000秒を再抽出。従来4〜9秒から冒頭1秒を戻し、6秒・144フレームへ修正。
+- 無音、右下の菱形補修、冒頭約0.17秒／終端1秒のフェードを維持。龍馬動画のキャッシュ識別子のみ更新。
+- Drive正本index.htmlと修正前Sitesソースのバイト一致を確認。
+- 検証：270素材と全画像デコード、構文・重複関数、462描画ケース成功。Chromeで動画再生・6秒尺・冒頭の納刀前姿勢を確認。ゲームのKOから再戦までの通し再検証は未実施（処理変更なし）。
+
+## 2026-12-04 JST / 龍馬の旧ポーズ別サイズ補正を削除
+
+- Drive正本index.htmlとSites現行版のバイト一致を確認して着手。
+- 龍馬のポーズ別校正表17項目、height/width/x/yの適用、下段斬り1.32倍、旧アトラスposeScaleを削除。起き上がり高さ90px固定を廃止。
+- 防御歩行のコマごとの見える高さへの正規化を廃止し、同一シート内では固定の縮尺で描画。画像形式ごとの元座標からCanvasへの変換と足元アンカーは維持。
+- 「坂本龍馬の全体サイズ」50〜150%・100%復帰・ブラウザ保存を追加。メイン22コマ、起き上がり、走行、拳銃、防御歩行、鍔迫り合い、下段斬り、旧画像フォールバックに共通適用。
+- 旧ポーズ調整ツールから龍馬を除外し、龍馬の旧校正表と書出しを廃止。素材自体と他キャラの補正は変更なし。
+- 検証：全画像デコード、構文、462描画ケース、龍馬の個別補正不在と全体150%適用。Chromeで全7人×1P/2Pの14対戦準備・35状態描画成功、龍馬11動作の比較表示を目視。決着・音声・長時間対戦は今回未再検証。
+
+## 2026-12-04 JST / Ver.0.0.155 DEV 音響ミキサー・ボイス音量調整（自動検査済み／未公開候補）
+
+### 採用元・目的
+- Drive正本 `05_プログラム/Ver.0.0.154 DEV Sites・龍馬走行修正/Bakumatsu_Kenjutsuroku_DEV_v0.0.154.zip` と同フォルダのindex.htmlがバイト一致することを確認。最新LOG、AGENTS.md、WORKFLOW.mdを確認した。現行Sitesとのバイト比較は実施できていない。
+- 土方・沖田・近藤の攻撃／被弾／勝利ボイス21本が小さい問題。旧設定では効果音45%×ボイス62%=27.9%（約-11.1dB）。素材自体の平均は-49.3〜-27.6dBFSで、既存龍馬等の-17〜-22dBFSより大幅に小さい。KO音4本も同様に測定・調整。
+- 25本を素材個別に増幅、85Hzハイパス、軽いコンプレッサーとリミッターで補正（24kHz mono/MP3 96kbps）。補正後の平均は-26.0〜-20.0dBFS、ピークは-8.7〜-4.1dBFS。全数の測定・SHA256はtools/audio-normalization.json。元の音声を削除・上書きせず、採用加工音をDrive `04_素材/音声/ゲーム使用音声_v155_音量調整` に同一パス構造でMP3単体保存。各素材はDriveから直接確認・編集可能。完成版の25音声と加工素材のバイト一致を検査した。
+
+### 実装
+- 効果音量の初期値65%、独立したボイス音量85%、BGM20%。戦闘ボイスは設定値×90%、KOは×95%、勝利は×90%。勝敗BGMはさらに65%係数。声が鳴る間のBGMは65%、打撃／刀接触／ガード等で約150msの45%ダッキング。低優先の風切りを停止・抑制し、足音・走行・環境音を弱める。ユーザー指定の初期ミキシング案であり、実聴調整が必要。
+- 1P・2P・CPUに共通のキャラクター単位のボイス選択を適用。土方・沖田・近藤の各7本、桂の既存攻撃声、他キャラの既存共用ボイスを保持。旧CPUのボイス省略、旧全員共有の再生間隔制限、旧倍率を削除。個々のキャラに未提供の専用音声は新規捏造せず、既存共用素材を使用。
+- 同一キャラ対戦でも別インスタンス・同一音源・同一ゲイン。Canvas上のX座標から左右定位を算出し、入れ替わり時も動的に追従（Web Audio対応時）。プレイヤー番号による音量・ピッチの優遇なし。共有接触音は中央または接触位置。桂の既存必殺技ブラウザー読み上げは維持し、音量と割込を制御。読み上げ自体はWeb Audioの定位／EQ対象外。
+- 一人一声を基本として被弾声は攻撃声を短いフェードで割込、被弾中の攻撃声は抑制。重要音優先・12サンプル予算、低優先の音を先に整理。打撃はマスキングを減らすため声を短時間減衰。音声85Hz HPF／2.2kHzプレゼンス、風切り300Hz HPF、打撃150Hz低域軽補正、走行120Hz HPF。マスターにダイナミクスコンプレッサーと余裕を確保（ハードリミッターではない）。Web Audio未対応時はHTMLAudio音量制御にフォールバック。
+- 走行音は両側それぞれ、KOは被KOキャラ（同時KOでは両方）、勝利は実際の勝者のボイスを選択。2P対戦ではどちらが勝っても同じ勝利BGM。結果ボイス終了／再生失敗によるメニュー解放条件を保持。再戦・タイトル復帰で音声を解放し、遅延効果音の次ラウンドへの混入を防止。描画・操作・判定・ダメージ量・スプライトは変更していない。
+
+### 検査結果と未完了
+- `sh tools/verify.sh` 成功。270素材・画像デコード・構文・重複関数・採用画像ハッシュ・462描画ケース成功。音響制御のNode模擬テスト（同キャラ同音量・左右入替・被弾割込・打撃優先／BGMダック・音量独立・CPUボイス・全7人音声選択・KO/勝利メニュー制御・同時KO・リセット・遅延音・発音数）成功。dist内変更はindex.htmlと指定音声25本だけ。既存の他素材はバイト一致。
+- ChromiumのローカルHTTPによる試プレイを試みたが、環境の `ERR_BLOCKED_BY_ADMINISTRATOR` によりページを開けず。Node模擬テストは実際のWeb Audio出音やブラウザの動画／音声同期を保証しない。実機でBGM・声・SEのバランス、左右定位、音割れ・ノイズ、KO→動画→再戦を確認する必要あり。
+- この版を未公開候補としてDriveへ保存。正本の旧版は保持する。Sitesへはまだ反映していない。現行公開版の変更・GitHub更新なし。Sites反映前に現行版との比較とブラウザー試プレイを実行し、検証結果をLOGに追記する。
+# 2026-12-04 JST / Ver.0.0.156 BGM停止修正
+- ユーザー報告：人物選択画面でタイトルBGMが継続。
+- 原因：openFighterSelect/openSelectがタイトルBGMを再生し、タブ復帰でも場所選択時に再生していた。
+- 修正：showFlowでタイトル・戦闘以外の画面ではBGM停止・先頭へ戻す。人物選択・場所選択からの再生呼び出しを削除。startBgmをタイトル・戦闘のみに限定し、visibilitychangeから場所選択を除外。場所選択・対戦準備も無BGMとする。タイトル復帰・戦闘・決着の既存曲選択は維持。タブと画面の版表記を0.0.156へ統一。
+- 全270素材の台帳がv155と完全一致。画像デコード、構文、重複、462描画、既存音響制御、タイトル→人物→場所→タブ復帰→対戦準備→戦闘→タイトルの模擬Audioテストに合格。実機聴感はユーザー試遊待ち。
+- Google Driveの版別完成版を先行保存後、DEV最新版にDEV_v0.0.156.zipを追加する。GitHub・Sitesは変更しない。旧v155を保持。
+# 2026-12-04 JST / Ver.0.0.157 BGM一元管理・二重再生対策
+
+- ユーザー報告：v156でも音源が二重に流れる。DriveのDEV最新版 v156 ZIP、最新LOG、ローカル試遊環境LOG、AGENTS.md、WORKFLOW.mdを確認。
+- 確定したコード上の不具合：v156のvisibilitychange復帰処理がrunだけを確認し、pausedを無視してBGMを再開する。Nodeの旧コードで一時停止→非表示→復帰時の再開を再現した。またstartBgmには保留中のplay要求やKO中・決着時のトラック状態に対する管理が不足していた。BGM要素は1個で、同じ要素へのplay()複数回は通常ブラウザーで独立した二音源を作らない。タイトル曲を効果音として鳴らす参照も見つからない。ユーザーPCの実際の二重発音の発生源（旧タブ・別オリジン・外部再生・素材等）は未確定。
+- 修正：BGMを明示的な要求トラックと画面・一時停止・KO・結果・可視状態で一元管理。同一トラックの重複play/保留要求を抑止し、選択・対戦準備・KO時はpause、mute、src解除、loadで旧曲を破棄。遅延play/playingイベントも状態に反する場合停止。タイトル、戦闘、勝敗、再戦の曲割当を維持。画面復帰でも一時停止・KO中に再開しない。BGMは単一HTMLAudio出力に限定しWeb Audioへの接続を撤去、既存ダッキング・音量・効果音/ボイスのミキサーは維持。従来Web Audio稼働時のマスター余裕に合わせBGMへ0.82係数を適用。
+- 同じlocalhostオリジンのv157以降の複数タブはlocalStorageの再生権で排他制御。新しいタブが再生権を取得した場合、旧タブのBGMを停止。非表示・ページ離脱でも停止。以前のバージョンを既に開いているタブや別オリジンの再生は制御できないため初回は旧ゲームタブを閉じる。診断用window.getBgmStatus()を追加（画面、要求曲、実src、paused、muted、volume、再生権、保留状態）。外部通信なし。
+- 検査：sh tools/verify.sh成功（270素材・全画像デコード・構文・重複・採用素材・462描画・既存音響）。追加模擬Audioテスト：v156一時停止復帰不具合の修正、重複play抑止、KO停止、結果曲、遅延playing、人物選択で音量変更しても停止継続、別タブ再生権喪失/復帰、pagehide/pageshow、BGMがWeb Audioに接続されないこと、保留中playの競合。dist全272ファイルのうちindex.htmlのみ変更、他271ファイル（270素材含む）はv156とバイト一致。Chromeでの実再生はこの環境のERR_BLOCKED_BY_ADMINISTRATORにより実施不可。実際の二重音の解消・聴感はユーザーPCで確認が必要。
+- 既存ルールを最新のローカル試遊運用に合わせAGENTS.md/WORKFLOW.mdのSites配信記述を更新。版別完成版ZIP・index.html・LOGをDriveへ保存してから、DEV最新版へ同じZIPを追加する。GitHub・Sitesは変更しない。v156を復元用に保持する。
+# 2026-12-04 JST / Ver.0.0.158 試遊環境・BGM排他修正
+- 報告：異なるBGMが同時に聞こえる。v157でも継続。配信ZIP内勝利動画7本に音声トラックなし。長尺曲はタイトル・戦闘・勝利・敗北の4本。旧dev_server.pyは既定ブラウザーを自動起動し、ChatGPT内ブラウザーからも別に試遊できる構造。同一オリジンlocalStorageだけでは異なるブラウザー間を排他できない。実機の別ブラウザー稼働は未確認のため、直接原因と断定しない。
+- 修正：新起動ファイルSTART_DEV_SINGLE.cmdとdev_server_v158.py。既定でブラウザーを自動起動しない。127.0.0.1のサーバーでBGM再生権を管理、異なるブラウザーでも排他。音源ミキサーへのBGM混入を防ぐガード、診断用全消音機能を追加。旧版/他サイトの音は制御できないので初回のみ旧ゲーム画面をすべて閉じ、旧サーバー終了後に新起動ファイルで再起動する。素材270点を変更しない。GitHub・Sites変更なし。
+- 検査：tools/validation-v158.txt、server-validation-v158.txtを参照。270素材、462描画、既存音響、独立クライアントの排他、実HTTPと新版同期失敗時の旧版維持を検査。Chromium実再生は管理ポリシーで遮断されたため未確認。実機での二重再生解消は未確認。
+- 版別完成版とLOGを保存し、DEV最新版へZIP・起動ファイルを配置。旧版は復元用に保持する。次回以降はSTART_DEV_SINGLE.cmdを使用する。
+# 2026-12-04 JST / Ver.0.0.159 BGM割当整理・選択曲復旧
+- ユーザー報告：v158で二重音は解消したが曲が場面で切り替わらない。人物選択にBGMが欲しい。TitleBGMの誤解を招く名前を変更し、旧コードを整理する。素材原本は削除しない。
+- v154 ZIPとv158 ZIPを比較。v154のopenFighterSelect/openSelectは両方ともswitchBgm(BGM_TRACKS.title)を呼び出していた。v154/v158のassets/background/title_theme.mp3はDriveのTitleBGM.mp3とSHA256完全一致（8be4afb0ca71d2800cf2d8d7fb1a370cc887017df625ed2d56c8a5e74b101578）。別素材「一番始めのタイトルのBGM.mp3」は異なるSHA256（e215c9f7e30a742f5ecd56c4b6e553eae94e2f54b3e2e8997d5ef68782297b52）。この2曲の用途混在を確認。旧版の実機聴感そのものは未確認。
+- DriveのTitleBGM.mp3を同じファイルIDのまま「キャラクター選択・場所選択BGM.mp3」へ改名。実行素材はassets/bgm/character_select.mp3とし、真のタイトル曲をassets/bgm/title.mp3へ配置。音源を加工せず採用。Drive素材、旧版ZIPは削除しない。
+- sceneBgm()だけで画面と曲を対応付け、startBgm()はその結果を使用する。旧switchBgm(src)を関数ごと撤去し、画面からの個別曲指定やタイトルカーソル移動の冗長な再生要求も撤去。画面状態が変わったときだけ旧src破棄・新曲に切替。人物選択と場所選択で同一曲継続、対戦準備とKO中は停止、戦闘曲と結果曲、タイトル復帰を制御。既存のKO/2Pで勝者を称える勝利曲、1P時間切れ敗北曲の仕様は維持。v158のブラウザー間排他・音声診断・音量/ボイス/SE処理は維持。起動ファイル変更なし。
+- 検査：tools/verify.sh合格（271素材の台帳、全画像デコード、構文、重複、462描画、既存音響、タイトル→人物→場所→対戦準備→戦闘→タイトル、KOと結果、一時停止・タブ排他・サーバー再生権）。tools/local-dev/server-verify.py合格（実HTTP v159の273配信ファイル完全一致、3曲の配信、動画Range、新版同期未完了時の旧版維持、ブラウザー間排他）。旧素材の同一パス269点は全バイト一致、旧タイトル素材は選択曲へ改名し同一バイト。実機聴感は未確認。
+- 版別完成版とLOGを保存し、DEV最新版へDEV_v0.0.159.zipを追加。既存START_DEV_SINGLE.cmd/サーバーでF5更新。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.160 試合終了後BGM復帰修正
+- ユーザー実機確認: v159は通常のChromeでBGMの切替とリロードが正常。ChatGPT内蔵ブラウザーは試遊に使用しない。START_DEV_SINGLE.cmdとlocalhost:8080を維持。
+- 報告: 試合後タイトルに戻ると無音、その後の人物選択も無音。
+- コード確認: 結果メニューは共通returnToTitleを経由せず決着映像・結果状態を保持。再生Promiseの全エラーを恒久的なautoplay拒否として扱っており、同一シーンの停止後に再生要求が復帰しない経路も存在。実機の直接原因は未確定。
+- 修正: 結果メニューから共通タイトル復帰へ統一、決着映像・KO・結果・pauseをクリアし再生権と曲を再同期。NotAllowedError以外の一時的なplay失敗は500msの間隔で再試行、再生権更新でも停止時に再開。診断欄へ再生エラー名を追加。既存の単一音源・ブラウザー間排他・全音停止・音量設定を維持。
+- 検査: tools/verify.sh合格。実際の結果メニューからタイトル→人物選択の模擬テスト、一時的AbortErrorからの復旧テストを追加。素材とサーバーは変更なし。実機の聴感は未確認。
+- 保存: 版別完成版とLOGを保存しDEV最新版へ追加。通常ChromeでF5、サーバー再起動不要。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.161 戦闘BGM音量補正
+- 実機報告: v160でタイトル復帰後のBGMは復旧。戦闘BGMのみ聞こえにくい。
+- v160正本を取得し、全5曲をffmpeg volumedetectで計測。戦闘曲の平均-26.9dBFS、ピーク-10.7dBFS。他4曲は平均-14.3dBFS、ピーク0dBFS。戦闘曲の平均が12.6dB低く、既存BGM音量20%・ミックスのダッキングによりさらに聞こえにくい。実機の無音か低音量かは未確定。
+- 戦闘曲のみ+12dB、リミッター0.84（自動増幅無効、遅延補償あり）、MP3 128kbpsに変換。補正後平均-15.5dBFS、ピーク-1.7dBFS。元素材は保持し、補正版を04_素材/bgmに別名で保存。配信ファイルの参照は従来パス、キャッシュ識別子v161。音量・ダッキング・排他・場面遷移コードは維持。診断欄に実効音量と再生位置を追加。
+- tools/verify.sh合格。素材271点、全画像、462描画、既存音響・場面遷移・排他検査成功。聴感は実機未確認。
+- 通常ChromeでF5、サーバー再起動不要。GitHub/Sitesは変更しない。v160保持。
+# 2026-12-04 JST / Ver.0.0.162 タイトル自動再生・決定音統一
+
+- v161でタイトル復帰・選択曲・戦闘曲の実機正常動作をユーザーが確認済み。試遊は通常のChromeとGoogleドライブ直結ローカルサーバーを正規環境とし、ChatGPT内蔵ブラウザーは使用しない。
+- 作業を分割することにユーザーが同意。v162はタイトル自動再生と決定音のみ。v163は新UI、v164は土佐犬ギミックの予定。新素材の原本は変更しない。
+- v161にも初期再生要求はあったが、ブラウザーの自動再生制限や再生権の非同期取得で拒否される可能性がある。全初期化後にタイトルBGMの再生要求を明示し、入力を必須としない。既存のページ復帰、再生権、BGMの場面切替は維持。拒否された環境では通常操作による再試行を残す。
+- 開発用にSTART_DEV_CHROME.cmdを追加。既存ローカルサーバーに専用Chromeプロファイルで接続し、--autoplay-policy=no-user-gesture-requiredを指定。通常Chromeの設定変更なし。専用プロファイルはLOCALAPPDATA/BakumatsuDevChrome、ディスクキャッシュ指定16MiB（プロファイル全体の容量上限ではない）。制作素材は従来どおりGドライブ。既存のゲームタブを閉じ、サーバーを起動したままこのファイルを実行する。サーバーの再起動は不要。Windowsでの実行と実音の自動再生は未検証。
+- マップの既存決定音assets/sfx/hit-1.mp3を全決定共通に使用。決定音を独立したミキサー分類にして画面遷移、試合初期化で停止しないよう既存stopAllMixedAudioを編集。新しい決定時には前の決定音を停止し、複数音の重なりを防止。タイトルのモード決定、剣士決定、ステージ選択、試合決定、結果の再戦／タイトル復帰を同じ経路に統一。カーソル移動音は維持。診断の全音停止は決定音も停止する。
+- tools/verify.sh合格：271素材、462描画、既存音響・BGM遷移・排他・決定音の遷移後継続、重複防止、全音停止、模擬初期自動再生テスト。実ブラウザーでの自動再生許可や聴感は未確認。
+- 正本を版別保存後、DEV最新版へ同じZIPを追加。GitHub/Sitesは変更しない。v161保持。
 
 
-## Ver.0.0.146 — BGM切替の復旧
-- 原因：Ver.0.0.137で、Driveの素材フォルダに存在していた対戦BGM `bgm_final_stance_game.mp3` を「素材なし」と誤判定し、対戦開始時の参照をタイトル曲へ置換していた。さらにタイトル曲と同じパスを指定しても音源を切り替えないため、対戦中もタイトル曲が流れていた。
-- Driveの正規素材 `04_素材/bgm/bgm_final_stance_game.mp3` をゲーム用に復元し、タイトル・対戦・勝利・敗北を個別の定数で管理。試合開始、勝敗確定、タイトル復帰、再戦、タブ復帰の経路を整理して一貫して切り替える。
-- 曲の変更時は再生位置を先頭に戻し、音量・ミュート設定は維持する。不要な重複切替も除去。
-- Driveの05_プログラム「Ver.0.0.146 BGM切替復旧」にindex.html、LOG.md、対戦BGMを保存してからGitHub mainへ反映。
-- GitHub main: index.htmlと対戦BGMをcommit 604be7c5a7066ba3d9c9e85b6f80de1ebfbfb52aで反映。
+# 2026-12-04 JST / Ver.0.0.163 UI刷新
+- v162のタイトル自動再生・決定音統一をユーザー実機で正常確認。今回はUIのみ。土佐犬は次版v164。通常のChromeと固定ローカルURLを維持し、サーバー・起動ファイルは変更しない。
+- Google Drive 04_素材/画像類/2026-12-04_最新UI素材 の実装案内第4版を確認。HUD原本2172×724の縦横比を維持し、画面幅780/800、上端の透明余白を詰めて表示。左右の体力・気力・打撃パワー、左右対称の減少方向、体力の斜め端マスク、真鍮/山吹/朱の暫定色、名前・体力数値・勝利数0〜3・中央の既存赤数字タイマーを動的描画。旧bar関数・矩形タイマーを撤去。頭上パワー・戦闘ロジックは維持。補助表示はHUD下へ移動。タイマー位置、ゲージ色、表示幅は初期値として選定。
+- UI_Confirm_Swordsman.pngおよび追加UI_Confirm_Stage.pngを透明余白でクロップし、縦横比を保持してWebP化。既存buttonの決定処理・有効/無効・フォーカス・決定SEは保持。旧ボタンの装飾CSSを整理。UI_Controller_Buttons.pngから○×△を個別切り出し、既存の操作案内に表示。原本は削除・変更しない。実装用WebP6点を版別フォルダと04_素材へ保存。旧271素材は全てバイト一致。採用素材台帳に新6点を登録。
+- 検査: tools/verify.sh成功（277素材、全画像デコード、構文・重複、462描画、HUDの0/50/100%・勝利0〜3・タイマー・ボタン画像参照、既存音響・排他・決定音・自動再生）。実HTTP検査は279配信ファイルの一致、HUD・決定画像・音源・動画Range、新版同期未完了時の維持、排他に合格。実ブラウザー検査はERR_BLOCKED_BY_ADMINISTRATORで実施できず、PC/スマホの実際の表示・視認性・押しやすさは未確認。座標はメモの目安に基づくため試遊後に調整可能。
+- v162を保持。正本ZIPとLOGを保存後にDEV最新版へ同じZIPを追加。GitHub/Sitesは変更しない。通常のChromeでF5。サーバー再起動不要。
+# 2026-12-04 JST / Ver.0.0.164 戦闘HUD縮小・人物画像
+- v162実機正常、v163の新HUDデザインはユーザー好評だが画面占有率が大きい。今回は戦闘HUDのみ調整。800×450論理画面に対しHUD幅780→540（69.23%）、原本2172×724の等倍比率維持、中央配置。y=-30で透明余白を詰める。旧UIの高さ約85pxを目安に設定。ゲージ・名前・勝利数・タイマーの相対座標を保持。補助情報の位置もHUD下110pxに繰り上げ、互いの矩形重複を解消。
+- 左右の余白に人物選択で採用した既存7人の透過顔画像を直接参照し、実際のP/Q.characterに追従。104×104以内、縦横比維持、中心x67/733、y4。枠・背景・新規画像生成なし。素材変更なし。既存戦闘・操作・音響・ローカルサーバー変更なし。
+- 277素材・462描画・HUD0/50/100%・勝利0〜3・7人の顔画像と対戦相手一致・左右中央非重複・音響全回帰検査合格。実HTTPで279配信ファイル一致、画像/BGM/動画Range、同期不完全時の旧版維持、音声排他確認。実機の見栄えは未確認。幅540、顔104、位置は初期調整値。
+- v163保持。Drive版別ZIP/HTML/LOG保存後DEV最新版へ反映。通常ChromeでF5。サーバー再起動不要。GitHub/Sites変更なし。
+- 次の順序: v165 人物選択7人の3Dロール風・候補大型化・枠撤去、v166 マップ選択の人物画像大型化・枠撤去（地図選択は維持）、v167 土佐犬ギミックと専用音源。未実装のまま保持。
+# 2026-12-04 JST / Ver.0.0.165 人物選択ロール化
+- v164実機好評。人物選択画面のみ変更。従来の前後2人と中央の差し替え方式を、7人の固定DOM要素が円周上で循環する方式へ変更。選択中の人物は最大・不透明・最前面、候補は奥行きに応じて縮小・半透明。位置・幅・透明度・横方向遠近感を0.34秒で補間。枠と背景装飾なし。人物素材は既存の透過画像をそのまま使用。
+- 既存の上下入力、クリックで候補選択、選択中クリック/決定ボタンで決定、筆文字とルビ、カウンター、音響を維持。戦闘HUD、戦闘ロジック、ステージ選択は変更なし。縮尺・軌道・透明度は初期値。円周上の後方候補は前方人物と重なる場合がある。実ブラウザー目視は未実施。
+- 全277素材・462描画・音響回帰・7人の全巡回/逆方向/選択状態/透明度/画像対応の自動検査合格。v164保持。Drive版別ZIP/HTML/LOGを保存してからDEV最新版に同一ZIPを反映。GitHub/Sites変更なし。
+- 次: v166 マップ選択人物画像大型化・枠撤去、v167 土佐犬ギミック。
+# 2026-12-04 JST / Ver.0.0.166 選択画面調整
+- v165実機好評。中央100%、左右45%、次の候補20%、最奥10%に変更。位置・サイズ・0.34秒の回転速度は維持。
+- マップ選択の人物画像は枠・背景・影付きパネルを廃止。画面幅23%・高さ49%の領域で既存透過人物画像と筆文字名を拡大。地図マーカーより背面に置き、ポインターイベントを無効にし既存選択操作を保護。地図・決定処理・戦闘HUD・音響は維持。
+- 277素材、462描画、7人の循環・透明度・マップ人物対応、音響回帰検査合格。実ブラウザー目視は未確認。人物サイズと位置は初期調整値。
+- v165保持。Drive版別ZIP/HTML/LOG保存後DEV最新版へ反映。GitHub/Sites変更なし。次はv167土佐犬ギミック。
+# 2026-12-04 JST / Ver.0.0.167 剣士決定演出
+- v166の実機好評を基点。既存決定画像を人物ロールの下へ移動。画面下の操作案内と干渉しないよう人物領域の高さ・ボタン位置を微調整。
+- 決定時に既存シャキーンを一度再生し、選択中の写真と決定ボタンを180ms周期で3回、最大輝度1.28の控えめな点灯。540ms後にステージ選択へ遷移。演出中のマウス・キー・ゲームパッドによる再決定、選択変更、戻るを抑止。画面離脱時はタイマー解除。動きの軽減設定では点灯なし。
+- 全素材・462描画・音響・決定遷移と二重入力の自動検査合格。実機目視・聴感未確認。配置・点灯強度は暫定値。土佐犬は後続版へ保留。
+- v166保持、Drive正本・LOGを保存後、DEV最新版へ反映。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.168 剣士決定ボタン位置調整
+- v167の実機好評を基点。人物写真の底辺に重なるよう、決定画像の上端を rosterStage の100% + 1cqh から100% - 10cqhへ移動（画面高の11%上方）。縦横比・サイズ・決定音・180ms×3回の点灯・遷移処理は保持。
+- sh tools/verify.sh 合格。素材・描画・音響回帰検査。実機目視は未確認、位置は暫定値。
+- v167保持。Drive正本・LOGを保存後にDEV最新版へ同一ZIPを追加。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.169 剣士名ルビ調整
+- 実機確認済みv168から分岐。縦書きルビを漢字の左側、人物表示領域寄りに移動。PCでは1.8cqwから2.2cqw、スマホ縦では2.6cqw（上限18px）。決定ボタン下端のCSS座標と一致するようPC・スマホ別に下端を指定。
+- 決定画像、点灯、音響、人物ロール、戦闘処理を保持。素材変更なし。
+- sh tools/verify.sh 合格。目視未確認（字形の透明余白・画面サイズによる実際の見え方は試遊で確認）。v168保持。Drive正本とLOG保存後にDEV最新版へ同じZIPを追加。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.170 剣士名ルビ位置微調整
+- v169から分岐。漢字画像とルビを共通の実寸比率2:7の表示領域にまとめ、ルビを画像左端に近接（0.15em重ね）、底辺を漢字画像の底辺に固定。PC・スマホ共通。ルビ文字サイズ・色・縦書きは維持。7人の原画はいずれも180×630、アルファの有効範囲は縦全体。
+- 他のUI、決定演出、戦闘、音響、素材は変更なし。v169保持。GitHub/Sites変更なし。
+- sh tools/verify.sh 合格。実ブラウザーの目視は未確認。字形の見た目は試遊で確認。
+# 2026-12-04 JST / Ver.0.0.171 剣士選択レイアウト・人物紹介
+- 正常動作確認済みのv170から分岐。左下の使用キャラ／対戦相手の表示と対応する更新処理を撤去。
+- 写真の7人ロール、筆文字、ルビ、決定ボタンを既存の寸法・相対関係を優先して中央寄りへ配置。PCでは全体の領域を幅71.6%、左右14.2%とした。スマホ縦では幅96%の領域と下部紹介欄を別設定。
+- 決定画像の下の独立した中央揃えの紹介欄に所属、流派（確実性を考慮）・生没年等と人物経歴を表示。沖田の生年は諸説ありと記載。全7人を切り替え。人物紹介は既存データと一般的な経歴に基づく初稿で、史料との個別照合は未実施。ゲーム能力を史実として扱わない。既存の操作割り当て・戦闘特性は変更なし。
+- 右下操作案内の文字サイズ・アイコンを拡大。枠なし。決定音、3回点灯、ロール、戦闘HUD、戦闘・音響・素材は変更なし。
+- sh tools/verify.sh 合格（277素材、462描画、7人循環、音響）。HTML構造も確認。ChromiumのローカルHTTP接続は管理者ポリシーにより拒否され、実ブラウザーのレイアウト・見た目・文字収まりは未確認。試遊で調整。
+- v170保持、GitHub/Sites更新なし。完成ZIP・index・LOGを版別保存し、同一ZIPをDEV最新版へ反映する。
+# 2026-12-04 JST / Ver.0.0.172 選択画面中央揃え
+- Drive配信済みv171 ZIPから分岐。説明文の水平中心は固定し、写真・名前・決定ボタンの既存相対配置を保って水平移動。
+- ルビを漢字画像の上辺に合わせ、左側に間隔を確保。操作案内を下部中央の横一列に変更。
+- HTMLの旧0.0.170/171表記を0.0.172に統一。既存素材、操作、点灯、音響は変更なし。
+- sh tools/verify.sh 合格。実ブラウザー・PC側同期は未確認。縦画面では名前が右端に近づくため目視調整が必要な可能性あり。
+- v171を保持、GitHub/Sites変更なし。
+# 2026-12-04 JST / v0.0.173
+- v172から分岐。全7人の漢字画像を目視比較し、アルファ64超の実描画上端を計測（22〜35px/630px）。ルビを各上端に合わせ、20%拡大。名前・決定・写真・説明の配置維持。
+- Drive 04_素材/効果音/刀を鞘にしまう1.mp3 をモノラル96kbpsへ変換、menu-cancel.mp3として採用。人物→タイトル、地図→人物、準備→人物の戻り時のみ再生。既存決定音とは別、重複再生防止。入力割当変更なし。
+- verify.sh 合格。278素材・462描画・音響・キャンセル遷移テスト。素材の目視済み、実ブラウザーでのルビ整列・聴感は未確認。
+- v172保持、GitHub/Sites更新なし。今後「実装してください」は確認返信を挟まず作業へ進む。
 
-## Ver.0.0.147 — マップ画面から人物選択へ戻る
-- マップ画面でコントローラーの×、またはEscapeを押すと人物選択画面へ戻るよう変更。マップ上の操作案内も「×：人物選択へ戻る」に統一。人物選択画面の×／Escapeはタイトルへ戻る既存動作を維持。
-- Driveの05_プログラムへindex.htmlとLOG.mdを先行保存してからGitHub mainへ反映する。ZIPは作成しない。
-- GitHub main: index.html commit fdd6607821cbd982aef21b6ec6127322c7290256。
-## Ver.0.0.148 — 勝利後の停止とマップ案内を修正
-- マップ画面の×操作案内を「人物選択へ戻る」に統一。実際の×操作も人物選択画面へ戻り、人物選択画面の×はタイトルへ戻る。
-- 勝敗決定後は、音声再生中も結果画面と選択肢を表示。音声が終わる前に○を押した場合は予約し、セリフ再生後に進行する。音声のendedイベント失敗や再生エラーでも進行が止まらないよう例外処理と最大9秒の安全解除を追加。
-- 画面タイトルをVer.0.0.148へ更新。Driveの05_プログラムへ先行保存し、GitHub mainへ反映。ZIPは作成しない。
-- Drive素材補足：Ver.0.0.148のゲーム使用スプライト一覧をDriveへ格納。桂小五郎の実行用WebP25枚と龍馬の走行・拳銃・起き上がり4枚をDrive内の現行版フォルダに整理。これらのゲーム実行素材は既にGitHubに存在し、今回は素材コード・画像のGitHub変更なし。
+# 2026-12-04 JST / Ver.0.0.174 剣士決定画像撤去・沖田写真注記
+- v173実機確認済みから分岐。「この剣士で決定」の画像ボタンと専用CSS/イベントを撤去。素材原本と採用ファイルは保持。選択中の写真クリック、既存○・キーボード決定、決定音、写真のみ180ms×3回点灯、540ms後の遷移、キャンセル音は保持。
+- 沖田総司選択時のみ、紹介文下に「※顔写真について／姉・沖田みつの写真と、子母澤寛『新選組始末記』における容貌の記述を参考に、AIで再現したイメージです。」を中央揃え、小さめの文字で表示。注記のある場合のみ説明欄を上へ移動し、操作案内との間隔を確保。写真・名前・ルビの位置と通常の紹介欄は維持。
+- sh tools/verify.sh 合格（278素材、462描画、7人の注記表示条件、決定処理・音響回帰）。実ブラウザーの文字収まり・点灯の目視未確認。v173保持、GitHub/Sites更新なし。
+# 2026-12-04 JST / Ver.0.0.175 注記・十字キーUI
+- v174から分岐。沖田総司の顔写真注記を「※顔写真について　姉・沖田みつの写真と、子母澤寛『新撰組遺聞』の容貌に関する記述を参考に、AIで再現したイメージです。」に変更。改行なし、中央揃え、既存紹介文の位置を動かす条件付きCSSを撤去。スマホでは注記のみ縮小。
+- 既存○ボタンの黒い下地を活かした十字キー画像 assets/ui/v163/dpad.webp を作成し、タイトル・剣士・マップ選択の操作案内に採用。操作割当は不変。戦闘結果のcanvas文字案内は対象外。
+- sh tools/verify.sh 合格（279素材、462描画、音響回帰）。実機での注記と操作案内の間隔・見やすさは未確認。v174保持。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.176 ステージ選択解除
+- 実機確認済みv175から分岐。地図で場所選択済みの場合、×（ゲームパッド）／Escape（キーボード）で場所ロックと試合決定フォーカスを解除し、地図画面を維持する。未選択時は従来通り人物選択へ戻る。候補地点は維持し、決定ボタンを無効化。解除と戻るは既存の鞘音を1回再生。Escapeの長押しによる二重キャンセルも防止。画面内×案内は状態に応じて切り替え。
+- sh tools/verify.sh 合格（279素材、462描画、選択解除と戻るの状態・音声回帰）。実機操作・聴感は未確認。素材・戦闘・既存デザインは変更なし。v175保持、GitHub/Sites更新なし。
 
+# 2026-12-04 JST / Ver.0.0.177 地図案内・人物配置
+- 実機確認済みv176から分岐。地図案内を「場所を選んでください」に統一し、1 PLAYER / 2 PLAYERS 表示を撤去。人物選択と同じfighterHeader書式、中央位置を採用。既存のタイマーは維持。
+- 人物バッジを左1%、上2%、幅20%、高さ42%に設定（旧: 左1%、上8%、幅23%、高さ49%）。縦横比・枠なし・漢字画像維持。版表記0.0.177に統一。
+- verify.sh 合格（279素材・462描画・音響・操作回帰）。実ブラウザーおよびユーザーPCでの見た目・同期は未確認。v176保持。GitHub/Sites更新なし。
+- 次回v178: 決定画像の条件付き表示と江戸下・土佐と同じ高さ、操作案内の下部中央横一列。v179: 地点別黒枠配置と選択地名との重なり防止。v180: 決定音と3回点灯後の戦闘遷移。
+# 2026-12-04 JST / Ver.0.0.178 地図決定画像・操作案内
+- v177から分岐。決定画像を初期非表示にし、地点選択確定時だけ表示。江戸下、土佐のポイントと同じ高さ（横80%、縦68%）を暫定採用。
+- ○は未確定時に地点確定、確定後は直接戦闘開始。×は既存の選択解除・人物選択へ戻る処理を維持。解除で決定画像を非表示にする。
+- 操作案内をキャラ選択と同じ下部中央の横一列に統一。既存黒枠から操作案内を分離し、暫定的に底辺9%へ移動。地点別黒枠配置はv179、点灯演出はv180予定。
+- 版表記0.0.178に統一。verify.sh合格（279素材、462描画、音響、決定画像の状態・○による開始・×の解除）。実機の表示・操作・同期未確認。v177保持。GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.179 決定画像表示修正
+- v178のZIPでは決定ボタンの配置CSSが欠落していたため、画面内の絶対位置（横80%、縦68%）、幅18%、高さ14%、重なり順10を明示。未選択時はhiddenで非表示。選択・解除・開始処理は維持。
+- 操作案内の下部中央配置も明示。黒枠の地点別配置は次版へ延期。
+- verify.sh合格。Chromiumの静的DOM/CSS検査で決定ボタンが画面内に存在し最前面でクリック可能、hiddenで非表示となることを確認。実ゲームのブラウザー接続は管理者制限で未確認。v178保持、GitHub/Sites更新なし。
+# 2026-12-04 JST / Ver.0.0.180 決定画像整列・点灯
+- v179から分岐。決定画像幅18%→27%（1.5倍）、原画1000:197の比率維持。地図原画1600×900を目視し、江戸文字右端1467px・土佐文字底辺710pxを基準に右端91.6875%・底辺78.8889%で固定。未選択時非表示維持。
+- 決定音を1回鳴らし、既存の明度点灯180ms×3回（540ms）後に従来の対戦準備画面へ移行。演出中は地点変更・解除・連打を無効化。画面離脱時にタイマー解除。黒枠配置は次版。
+- verify.sh合格（279素材、462描画、音響回帰、539ms時点で未遷移・540msで遷移、重複入力防止）。実機の表示・聴感未確認。v179保持。GitHub/Sites更新なし。
 
-## Ver.0.0.149 — 龍馬メインスプライト更新
-- Drive採用版22コマ（仰向けダウン）を2750×2550の透過WebPに変換。旧画像は保持し、ロード失敗時のフォールバックに使用。
-- 5列6段・550×425セル。ダウン19、起き上がり24、専用突き25を新シートに対応。待機基準で共通等比縮尺、足元アンカーを設定。特殊素材（走行・防御歩行・鍔迫り合い・拳銃・起き上がり専用・下段斬り）は既存経路を保持。
-- アンカー横位置は目視推定。実機プレイ・刀の連続性・当たり判定との一致は要確認。
+# 2026-12-04 JST / Ver.0.0.181 地点別情報ウィンドウ
+- 実機確認済みv180から分岐。黒枠は場所選択確定時のみ表示し、解除時は消える。地図原画を目視し、選択地名の右側（長崎15%、長州30%、京都57%、薩摩38%、土佐52%）に配置。江戸は上方。土佐は決定画像との重なりを避けるため右上寄り。クリックを遮らない。既存決定音・点灯・戦闘処理は維持。
+- verify.sh 合格。6地点のCSS・選択時のみ表示・版表記の静的検査合格。実機での地名との間隔、文字折返し、画面端・同期は未確認。v180保持、GitHub/Sites更新なし。
+# 2026-12-04 JST / Ver.0.0.182 地図7地点・千葉道場追加
+- 実機確認済みv180とv181の地点別情報UIを継承。指定PSD「Map_ポイントをおいて欲しい箇所.psd」（2752×1536）の赤丸7個を色抽出・目視確認。座標px: 千葉道場(2247.5,644.5)、京都(1471.5,673.5)、築地(2217.5,724.5)、長州(678.5,749.5)、土佐(1068.5,969.5)、長崎(418.5,1049.5)、薩摩(491.5,1289.5)。割合座標で実装。江戸2地点は重なり防止のため小型マーカーを使用。
+- Drive 04_素材/画像類/Chibadoujyo_background.jpeg（1_2Nsu1UQT1FCMHIfqYM3tL3UM10YoBne）を取得・目視確認し、1600×900 WebPに変換、stage-chiba.webpとして採用。原本変更なし。独立ID chiba、表示名「江戸・千葉道場」、既存江戸ID edo は「江戸・築地海軍学校」として保持。千葉道場は専用開始素材が未確認のため戦闘背景を開始演出にも流用、地名スプライトは江戸を共用。既存江戸のCPU設定を暫定継承。地点別黒枠位置を再調整。
+- verify.sh 合格：280素材、462描画、音響、7地点の座標・個別背景・開始画像のルーティング検査。実ブラウザーとPC試遊、黒枠位置・聴感は未確認。v181保持、GitHub/Sites更新なし。
 
-## Ver.0.0.153 — 半次郎表示・対戦ロード修正
-- 公開152のCanvas ellipse引数不足による描画中断を再現し修正。採用34コマ・縮尺・アンカー維持。
-- 選択2人とステージを最大6並列ロード、decode完了待ち、4秒紹介、待機表示、タイムアウト・自動/手動再試行・人物選択復帰、キャッシュ再利用。
-- 旧半次郎描画経路を除去。調整ツールも新アトラスへ。旧画像は公開動作確認後削除予定。
-- 構文検査・Node VMで全7キャラ描画とロードの成功/失敗/再試行/キャンセルを検証済み。公開ブラウザ検査はこれから。
-- Driveにindex.html、sprite-calibrator.html、LOGを先行保存。
+# 2026-12-04 JST / Ver.0.0.183 海軍学校案内位置修正
+- v182から海軍学校の情報ウィンドウのみ bottom:54% → 59% に変更（上へ画面高5%）。千葉道場ポイントとの重なりは許容。地図座標、他地点、操作、音響は維持。
+- 16:9で選択マーカー上端より案内下端が約3.95%画面高だけ上になる計算。実画面目視は未確認。
+- verify.sh 合格。v182保持、GitHub/Sites変更なし。
+# 2026-12-04 JST / Ver.0.0.184 デザイン確認・操作案内統一
+- 実機確認済みv183から分岐。戦闘の攻撃名・進行フレーム数、絶対防御の内部状態・敵の得意技の診断表示を描画から除外。当たり判定の診断描画を非表示。戦闘処理、CPU行動、調整値は変更しない。
+- デザイン確認用に画面外の開発調整パネル（BGM音量調整等を含む）・診断パネル・見出しをCSSで非表示。設定や内部診断機能のコードは保持。通常のHUD、鍔迫り合い操作案内、試合結果は維持。
+- タイトル・地図・人物選択の下部案内を同じフォントサイズ（8〜13px、画面幅連動）、アイコン比率1.45em、中央揃え、下端1%の共通書式に統一。勝敗画面も既存十字キー・○画像で同等の案内をキャンバス描画。勝敗選択の操作割当は維持。結果の勝数案内は別行に表示。
+- verify.sh 合格：280素材、462描画、音響・操作回帰、勝敗案内の画像参照、攻撃進行ラベル非表示。実機での視覚的な一致、タイトルのメニュー位置と勝敗案内の余白は未確認。v183保持。GitHub/Sites変更なし。
+
+# 2026-12-04 JST / Ver.0.0.185 土方歳三ボイス更新
+- 実機確認済みv184から分岐。Drive 音声/土方歳三の新規7 MP3を採用。攻撃3、ダメージ3を既存 attack/hurt の大小対応へ、敗北を専用KOへ差替え。勝利音声と他キャラ、ミキサー・戦闘処理は不変。
+- 10ms RMSによる前後無音のみのトリム（余韻保持）、75Hzハイパス、既存同用途の平均レベルを目標とするゲイン調整、ピーク余裕約4dB、短い端フェード、24kHzモノラル96kbps MP3。過度な圧縮は不要と判断。原本保持。KOの既存演出を維持。
+- キャッシュ更新は変更した土方ボイスのみ。計測値はtools/audio-v185.json。聴感と実機プレイは未確認。
